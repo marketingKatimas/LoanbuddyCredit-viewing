@@ -102,7 +102,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Kelulusan Pantas',
             itemDescription:
-              'Kelulusan permohonan pinjaman dalam masa 1-2 hari bekerja dan pindahan wang pada hari yang sama selepas permohonan diluluskan.',
+              'Kelulusan permohonan pinjaman dalam masa 1-3 hari bekerja dan pindahan wang pada hari yang sama selepas permohonan diluluskan.',
           },
         ],
       },
@@ -238,7 +238,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Kelulusan Pantas',
             itemDescription:
-              'Kelulusan permohonan pinjaman dalam masa 1-2 hari bekerja dan pindahan wang pada hari yang sama',
+              'Kelulusan permohonan pinjaman dalam masa 1-3 hari bekerja dan pindahan wang pada hari yang sama',
           },
           {
             itemTitle: 'Pemberi Pinjaman Berlesen',
@@ -457,7 +457,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Kelulusan Pantas',
             itemDescription:
-              'Permohonan pinjaman peribadi Loanbuddy Credit boleh dibuat sepenuhnya secara online, dari mana-mana lokasi yang selesa untuk anda. Hanya isi maklumat ringkas, dan dengan dokumen lengkap, kelulusan boleh diperoleh seawal 24 jam*\n\n*Tertakluk kepada penilaian dan saringan individu.',
+              'Permohonan pinjaman peribadi Loanbuddy Credit boleh dibuat sepenuhnya secara online, dari mana-mana lokasi yang selesa untuk anda. Hanya isi maklumat ringkas, dan dengan dokumen lengkap, kelulusan boleh diperoleh secepat 1-3 hari bekerja*\n\n*Tertakluk kepada penilaian dan saringan individu.',
             itemImage: '/assets/images/permohonan-mudah.png',
           },
           {
@@ -606,7 +606,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Wang Tunai Segera',
             itemDescription:
-              'Loanbuddy Credit komited untuk pemprosesan yang pantas, dengan purata kelulusan dalam tempoh tiga hari bekerja dan/atau secepat 24 jam.\n\n*bergantung kepada kelengkapan dokumen.',
+              'Loanbuddy Credit komited untuk pemprosesan yang pantas, dengan purata kelulusan dalam tempoh tiga hari bekerja dan/atau secepat 24 jam.\n\n*Bergantung kepada kelengkapan dokumen.',
           },
           {
             itemTitle: 'Penyedia yang Dipercayai',
@@ -677,7 +677,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Kelulusan Pantas',
             itemDescription:
-              'Kelulusan permohonan pinjaman dalam masa 1-2 hari bekerja dan pindahan wang pada hari yang sama',
+              'Kelulusan permohonan pinjaman dalam masa 1-3 hari bekerja dan pindahan wang pada hari yang sama',
           },
           {
             itemTitle: 'Pemberi Pinjaman Berlesen',
@@ -1306,7 +1306,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
           {
             itemTitle: 'Fast Approval',
             itemDescription:
-              'Loan application approval within 1-2 business days with same-day disbursement',
+              'Loan application approval within 1-3 business days with same-day disbursement',
           },
           {
             itemTitle: 'Licensed Moneylender',
@@ -1525,7 +1525,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
           {
             itemTitle: 'Fast Approval',
             itemDescription:
-              'Loanbuddy Credit personal loan applications can be made completely online, from wherever is convenient for you. Just fill in basic details, and with complete documents, approval can be obtained as fast as 24 hours*\n\n*Subject to individual assessment and screening.',
+              'Loanbuddy Credit personal loan applications can be made completely online, from wherever is convenient for you. Just fill in basic details, and with complete documents, approval can be obtained as fast as 1-3 working days*\n\n*Subject to individual assessment and screening.',
             itemImage: '/assets/images/permohonan-mudah.png',
           },
           {
@@ -1674,7 +1674,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
           {
             itemTitle: 'Instant Cash',
             itemDescription:
-              'Loanbuddy Credit is committed to fast processing, with an average approval within three working days and/or as fast as 24 hours.\n\n*subject to completeness of documents.',
+              'Loanbuddy Credit is committed to fast processing, with an average approval within three working days and/or as fast as 24 hours.\n\n*Subject to completeness of documents.',
           },
           {
             itemTitle: 'Trusted Provider',
@@ -1746,7 +1746,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
           {
             itemTitle: 'Fast Approval',
             itemDescription:
-              'Loan approval within 1-2 business days with same-day fund disbursement',
+              'Loan approval within 1-3 business days with same-day fund disbursement',
           },
           {
             itemTitle: 'Licensed Moneylender',

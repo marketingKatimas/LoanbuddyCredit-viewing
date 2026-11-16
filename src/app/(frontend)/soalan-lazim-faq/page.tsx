@@ -852,13 +852,13 @@ export default function FAQPage() {
                               <ol className="ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
                                 <li>
                                   {isEnglish
-                                    ? t.pembayaran.faq4Step1
-                                    : "Jika kontrak ditandatangani sebelum atau pada 14 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan seterusnya."}
+                                    ? `1. ${t.pembayaran.faq4Step1}`
+                                    : "1. Jika kontrak ditandatangani sebelum atau pada 14 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan seterusnya."}
                                 </li>
                                 <li>
                                   {isEnglish
-                                    ? t.pembayaran.faq4Step2
-                                    : "Jika kontrak ditandatangani pada atau selepas 15 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan selepas bulan seterusnya."}
+                                    ? `2. ${t.pembayaran.faq4Step2}`
+                                    : "2. Jika kontrak ditandatangani pada atau selepas 15 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan selepas bulan seterusnya."}
                                 </li>
                               </ol>
                             </div>

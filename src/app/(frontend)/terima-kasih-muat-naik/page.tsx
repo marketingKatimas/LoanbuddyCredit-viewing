@@ -12,7 +12,7 @@ export default function TerimaKasihMuatNaikPage() {
         <h2 className="text-primary fw-bold mb-3">Dokumen Berjaya Diterima!</h2>
         <h5 className="mb-3 text-secondary">Terima Kasih Kerana Memuat Naik Dokumen.</h5>
         <p className="text-muted mb-4">
-          Dokumen permohonan anda sedang disemak oleh pasukan pemprosesan kredit kami. Pengesahan akhir akan disemak dalam masa 1-2 hari bekerja.
+          Dokumen permohonan anda sedang disemak oleh pasukan pemprosesan kredit kami. Pengesahan akhir akan disemak dalam masa 1-3 hari bekerja.
         </p>
 
         <div className="d-flex flex-column gap-2">

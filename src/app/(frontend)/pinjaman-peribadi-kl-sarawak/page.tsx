@@ -427,11 +427,11 @@ export default function PinjamanPeribadiPage() {
                   <h3 className="text-[22px] font-bold text-blue mb-3">{isEnglish ? t.pinjamanPeribadiPage.eligibilityTitle : "Kelayakan"}</h3>
                   <ul className="list-disc pl-5 text-[#424143] space-y-2 text-[15px] lg:text-[16px]">
                     <li>{isEnglish ? t.pinjamanPeribadiPage.e1 : "Individu berumur 18 tahun sehingga 60 tahun"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e2 : "Pendapatan Bulanan minimum RM1,700"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e3 : "Pekerja Swasta dan kerajaan"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e2 : "Pendapatan bulanan minimum RM1,700"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e3 : "Pekerja swasta dan kerajaan"}</li>
                     <li>{isEnglish ? t.pinjamanPeribadiPage.e4 : "Warganegara Malaysia"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e5 : "Tidak Muflis"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e6 : "Tidak Terlibat dengan Politik"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e5 : "Tidak muflis"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e6 : "Tidak terlibat dengan politik"}</li>
                   </ul>
                 </div>
 
