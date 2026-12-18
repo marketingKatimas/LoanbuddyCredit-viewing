@@ -5,6 +5,21 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { useLanguage } from "@/context/LanguageContext";
 
+const FacebookIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0d4ed8" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0d4ed8" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+  </svg>
+);
+
+// "https://www.instagram.com/loanbuddy.credit" -> "loanbuddy.credit"
+const socialHandle = (url: string) => url.replace(/\/+$/, "").split("/").pop();
+
 export default function HubungiKamiPage() {
   const { t, isEnglish, language } = useLanguage();
   const [pageData, setPageData] = useState<any>(null);
@@ -19,6 +34,17 @@ export default function HubungiKamiPage() {
       })
       .catch(() => {});
   }, [language]);
+
+  // The branch map is the same in every language, so always use the map set in the BM content
+  // (the English CMS entry may still hold an old map).
+  const [bmMapUrl, setBmMapUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/content?slug=hubungi-kami&locale=ms", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => setBmMapUrl(data?.doc?.hero?.secondaryCtaText || null))
+      .catch(() => {});
+  }, []);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -41,6 +67,8 @@ export default function HubungiKamiPage() {
       email: "kl@loanbuddycredit.com.my",
       phone: "+6018 785 6072",
       link: "https://wa.link/taaakr",
+      facebook: "https://www.facebook.com/loanbuddycreditkl",
+      instagram: "https://www.instagram.com/loanbuddy.credit",
     },
     {
       title: isEnglish ? t.contactUs.branchKuchingTitle : "Cawangan Kuching, Sarawak",
@@ -48,6 +76,8 @@ export default function HubungiKamiPage() {
       email: "ks@loanbuddycredit.com.my",
       phone: "+6010 932 9976",
       link: "https://wa.link/32cpg5",
+      facebook: "https://www.facebook.com/loanbuddycreditks",
+      instagram: "https://www.instagram.com/loanbuddyks",
     },
     {
       title: isEnglish ? t.contactUs.branchBintuluTitle : "Cawangan Bintulu, Sarawak",
@@ -55,6 +85,8 @@ export default function HubungiKamiPage() {
       email: "bintulu@loanbuddycredit.com.my",
       phone: "+6010 909 8557",
       link: "https://wa.link/6v806i",
+      facebook: "https://www.facebook.com/loanbuddycreditbtl",
+      instagram: "https://www.instagram.com/loanbuddy.bintulu",
     },
   ];
 
@@ -72,13 +104,22 @@ export default function HubungiKamiPage() {
             email: email,
             phone: phone,
             link: item.itemLink || defaultB.link,
+            // Social links aren't stored in the CMS; extra CMS branches get none
+            facebook: defaultBranches[idx]?.facebook,
+            instagram: defaultBranches[idx]?.instagram,
           };
         })
       : defaultBranches;
 
-  const mapUrl =
-    pageData?.hero?.secondaryCtaText ||
-    "https://www.google.com/maps/d/u/0/embed?mid=1u9eA-xFNCD0Ddtd3HYLSnCgvoWwOZgw";
+  const rawMapUrl =
+    bmMapUrl ||
+    "https://www.google.com/maps/d/embed?mid=1_Q6pIm1rAxMyXKvZ4nAlypvYi3L9ruM";
+
+  // Automatically convert edit or sharing links to embed format
+  const mapUrl = rawMapUrl
+    .replace("/edit", "/embed")
+    .replace(/([?&])usp=sharing&?/, "$1")
+    .replace(/[?&]$/, "");
 
   const formIntro =
     pageData?.sections?.[1]?.sectionDescription || t.contactUs.formIntro;
@@ -149,6 +190,34 @@ export default function HubungiKamiPage() {
                             <i className="fas fa-envelope" style={{ color: "#0d4ed8", width: "16px", flexShrink: 0 }}></i>
                             <span>{branch.email}</span>
                           </p>
+                          {(branch.facebook || branch.instagram) && (
+                            <p className="mb-0 mt-2 d-flex flex-wrap align-items-center" style={{ fontSize: "14px", columnGap: "18px", rowGap: "4px" }}>
+                              {branch.facebook && (
+                                <a
+                                  href={branch.facebook}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`Facebook: ${socialHandle(branch.facebook)}`}
+                                  className="branch-social-link d-inline-flex align-items-center gap-2"
+                                >
+                                  <FacebookIcon />
+                                  <span>{socialHandle(branch.facebook)}</span>
+                                </a>
+                              )}
+                              {branch.instagram && (
+                                <a
+                                  href={branch.instagram}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`Instagram: ${socialHandle(branch.instagram)}`}
+                                  className="branch-social-link d-inline-flex align-items-center gap-2"
+                                >
+                                  <InstagramIcon />
+                                  <span>{socialHandle(branch.instagram)}</span>
+                                </a>
+                              )}
+                            </p>
+                          )}
                         </div>
                       </div>
                       <div className="col-12 col-lg-5 text-center text-lg-end">
@@ -249,11 +318,40 @@ export default function HubungiKamiPage() {
                                 <input
                                   id="phone"
                                   type="tel"
+                                  inputMode="numeric"
+                                  pattern="[0-9]*"
                                   name="phone"
                                   placeholder={isEnglish ? t.contactUs.phonePlaceholder : "0123456789"}
                                   maxLength={12}
                                   value={formData.phone}
-                                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                  onKeyDown={(e) => {
+                                    if (
+                                      [
+                                        "Backspace",
+                                        "Delete",
+                                        "Tab",
+                                        "Escape",
+                                        "Enter",
+                                        "ArrowLeft",
+                                        "ArrowRight",
+                                        "ArrowUp",
+                                        "ArrowDown",
+                                      ].includes(e.key) ||
+                                      e.ctrlKey ||
+                                      e.metaKey
+                                    ) {
+                                      return;
+                                    }
+                                    if (!/^[0-9]$/.test(e.key)) {
+                                      e.preventDefault();
+                                    }
+                                  }}
+                                  onChange={(e) =>
+                                    setFormData({
+                                      ...formData,
+                                      phone: e.target.value.replace(/\D/g, ""),
+                                    })
+                                  }
                                   required
                                 />
                               </div>
@@ -293,7 +391,7 @@ export default function HubungiKamiPage() {
                                     {isEnglish ? t.contactUs.branchPlaceholder : "Cawangan"}
                                   </option>
                                   <option value="bintulu">{isEnglish ? t.contactUs.branchBintuluOpt : "Bintulu"}</option>
-                                  <option value="kotaSamarahan">{isEnglish ? t.contactUs.branchKotaSamarahanOpt : "Kota Samarahan"}</option>
+                                  <option value="kuching">{isEnglish ? t.contactUs.branchKotaSamarahanOpt : "Kota Samarahan"}</option>
                                   <option value="kualaLumpur">{isEnglish ? t.contactUs.branchKualaLumpurOpt : "Kuala Lumpur"}</option>
                                 </select>
                               </div>

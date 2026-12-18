@@ -13,7 +13,7 @@ export default function CCRISPTPTNArticlePage() {
   const [post, setPost] = useState<any>(null);
 
   useEffect(() => {
-    fetch(`/api/blog-posts?slug=pinjaman-peribadi-ccris-ptptn-2026&locale=${language}`, { cache: "no-store" })
+    fetch(`/api/articles?slug=pinjaman-peribadi-ccris-ptptn-2026&locale=${language}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.doc) {

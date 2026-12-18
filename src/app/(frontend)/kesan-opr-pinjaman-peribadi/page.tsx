@@ -13,7 +13,7 @@ export default function KesanOPRPinjamanPeribadiPage() {
   const [post, setPost] = useState<any>(null);
 
   useEffect(() => {
-    fetch(`/api/blog-posts?slug=kesan-opr-pinjaman-peribadi&locale=${language}`, { cache: "no-store" })
+    fetch(`/api/articles?slug=kesan-opr-pinjaman-peribadi&locale=${language}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.doc) {
@@ -25,7 +25,7 @@ export default function KesanOPRPinjamanPeribadiPage() {
 
   const postImage = post?.featuredImage
     ? getMediaUrl(post.featuredImage)
-    : "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.png";
+    : "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.webp";
 
   const d = t.articles.kesanOpr;
 

@@ -1,8 +1,10 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateGlobalHooks } from '@/lib/revalidate'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
   label: 'Footer Settings',
+  ...revalidateGlobalHooks,
   access: {
     read: () => true,
     update: () => true,
@@ -99,19 +101,13 @@ export const Footer: GlobalConfig = {
               name: 'facebookUrl',
               type: 'text',
               label: 'Facebook URL',
-              defaultValue: 'https://facebook.com',
+              defaultValue: 'https://www.facebook.com/loanbuddycreditkl',
             },
             {
               name: 'instagramUrl',
               type: 'text',
               label: 'Instagram URL',
-              defaultValue: 'https://instagram.com',
-            },
-            {
-              name: 'tiktokUrl',
-              type: 'text',
-              label: 'TikTok URL',
-              defaultValue: 'https://tiktok.com',
+              defaultValue: 'https://www.instagram.com/loanbuddy.credit',
             },
           ],
         },
@@ -127,7 +123,7 @@ export const Footer: GlobalConfig = {
                 plural: 'Links',
               },
               defaultValue: [
-                { label: 'Pinjaman Peribadi Online', url: '/mohon-pinjaman-online' },
+                { label: 'Pinjaman Peribadi Online', url: '/pinjaman-peribadi-kl-sarawak' },
                 { label: 'Pinjaman Tambah Nilai', url: '/pinjaman-koperasi' },
               ],
               fields: [
@@ -158,7 +154,7 @@ export const Footer: GlobalConfig = {
                 { label: 'Hubungi Kami', url: '/hubungi-kami' },
                 { label: 'FAQ', url: '/soalan-lazim-faq' },
                 { label: 'Dasar Privasi', url: '/privacy-policy' },
-                { label: 'Kenyataan Penafian', url: '/disclaimer-notice' },
+                { label: 'Terma dan Syarat', url: '/terma-dan-syarat' },
               ],
               fields: [
                 {

@@ -20,7 +20,6 @@ interface FooterData {
   hoursClosed?: string;
   facebookUrl?: string;
   instagramUrl?: string;
-  tiktokUrl?: string;
   servicesLinks?: FooterLink[];
   customerServiceLinks?: FooterLink[];
   copyrightText?: string;
@@ -37,22 +36,26 @@ const defaultFooterValues: FooterData = {
   hoursWeekdays: "Isnin - Jumaat: 8am - 5pm",
   hoursSaturday: "Sabtu: 8am - 1.30pm",
   hoursClosed: "Ahad dan Cuti Umum Tutup",
-  facebookUrl: "https://facebook.com",
-  instagramUrl: "https://instagram.com",
-  tiktokUrl: "https://tiktok.com",
+  facebookUrl: "https://www.facebook.com/loanbuddycreditkl",
+  instagramUrl: "https://www.instagram.com/loanbuddy.credit",
   servicesLinks: [
-    { label: "Pinjaman Peribadi Online", url: "/mohon-pinjaman-online" },
+    { label: "Pinjaman Peribadi Online", url: "/pinjaman-peribadi-kl-sarawak" },
     { label: "Pinjaman Tambah Nilai", url: "/pinjaman-koperasi" },
   ],
   customerServiceLinks: [
     { label: "Hubungi Kami", url: "/hubungi-kami" },
     { label: "FAQ", url: "/soalan-lazim-faq" },
     { label: "Dasar Privasi", url: "/privacy-policy" },
-    { label: "Kenyataan Penafian", url: "/disclaimer-notice" },
+    { label: "Terma dan Syarat", url: "/terma-dan-syarat" },
   ],
   copyrightText:
     "© Copyright 2026 Loanbuddy Credit Sdn. Bhd. [Registration No. 200901039396 (882536-K)]. All Rights Reserved.",
 };
+
+// The CMS was seeded with bare homepages ("https://facebook.com") as placeholders;
+// treat those as unset so the real profile links are used until an editor sets one.
+const socialUrl = (url: string | undefined, fallback: string | undefined) =>
+  url && !/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(url.trim()) ? url : fallback;
 
 export default function Footer() {
   const { t, isEnglish, language } = useLanguage();
@@ -70,8 +73,11 @@ export default function Footer() {
       .catch(() => {});
   }, [language]);
 
+  const facebookUrl = socialUrl(footer.facebookUrl, defaultFooterValues.facebookUrl);
+  const instagramUrl = socialUrl(footer.instagramUrl, defaultFooterValues.instagramUrl);
+
   const defaultServices = [
-    { label: t.footer.personalLoanOnline, url: "/mohon-pinjaman-online" },
+    { label: t.footer.personalLoanOnline, url: "/pinjaman-peribadi-kl-sarawak" },
     { label: t.footer.topUpLoan, url: "/pinjaman-koperasi" },
   ];
 
@@ -79,23 +85,35 @@ export default function Footer() {
     { label: t.nav.contactUs, url: "/hubungi-kami" },
     { label: t.nav.faq, url: "/soalan-lazim-faq" },
     { label: t.footer.privacyPolicy, url: "/privacy-policy" },
-    { label: t.footer.disclaimer, url: "/disclaimer-notice" },
+    { label: t.footer.termsConditions, url: "/terma-dan-syarat" },
   ];
 
   const services =
     footer.servicesLinks && footer.servicesLinks.length > 0
-      ? footer.servicesLinks.map((s: any, idx: number) => ({
-          label: s.label || defaultServices[idx]?.label || "",
-          url: s.url || defaultServices[idx]?.url || "#",
-        }))
+      ? footer.servicesLinks.map((s: any, idx: number) => {
+          let url = s.url || defaultServices[idx]?.url || "#";
+          if (url === "/mohon-pinjaman-online" || url === "mohon-pinjaman-online") {
+            url = "/pinjaman-peribadi-kl-sarawak";
+          }
+          return {
+            label: s.label || defaultServices[idx]?.label || "",
+            url,
+          };
+        })
       : defaultServices;
 
   const customerServices =
     footer.customerServiceLinks && footer.customerServiceLinks.length > 0
-      ? footer.customerServiceLinks.map((c: any, idx: number) => ({
-          label: c.label || defaultCustomerServices[idx]?.label || "",
-          url: c.url || defaultCustomerServices[idx]?.url || "#",
-        }))
+      ? footer.customerServiceLinks.map((c: any, idx: number) => {
+          // The Disclaimer Notice link was replaced by Terms & Conditions
+          if (c.url === "/disclaimer-notice" || c.url === "disclaimer-notice") {
+            return { label: t.footer.termsConditions, url: "/terma-dan-syarat" };
+          }
+          return {
+            label: c.label || defaultCustomerServices[idx]?.label || "",
+            url: c.url || defaultCustomerServices[idx]?.url || "#",
+          };
+        })
       : defaultCustomerServices;
 
   return (
@@ -114,7 +132,7 @@ export default function Footer() {
         style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: "20px", paddingRight: "20px" }}
       >
         <div
-          className="d-flex flex-wrap justify-content-between pb-5"
+          className="footer_columns d-flex flex-wrap justify-content-between pb-5"
           style={{
             rowGap: "35px",
             columnGap: "24px",
@@ -224,9 +242,9 @@ export default function Footer() {
               </h5>
               <div className="d-flex align-items-center gap-3">
                 {/* Facebook */}
-                {footer.facebookUrl && (
+                {facebookUrl && (
                   <a
-                    href={footer.facebookUrl}
+                    href={facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
@@ -247,9 +265,9 @@ export default function Footer() {
                 )}
 
                 {/* Instagram */}
-                {footer.instagramUrl && (
+                {instagramUrl && (
                   <a
-                    href={footer.instagramUrl}
+                    href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -265,29 +283,6 @@ export default function Footer() {
                   >
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                    </svg>
-                  </a>
-                )}
-
-                {/* TikTok */}
-                {footer.tiktokUrl && (
-                  <a
-                    href={footer.tiktokUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="TikTok"
-                    style={{
-                      color: "#ffffff",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      transition: "opacity 0.2s",
-                    }}
-                    onMouseOver={(e) => (e.currentTarget.style.opacity = "0.8")}
-                    onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
-                  >
-                    <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z" />
                     </svg>
                   </a>
                 )}

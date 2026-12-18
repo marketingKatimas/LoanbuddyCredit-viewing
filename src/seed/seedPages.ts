@@ -46,17 +46,25 @@ export const defaultPagesData: DefaultPageData[] = [
     slug: 'home',
     banners: [
       {
-        heading: 'Selamat Datang ke Loanbuddy Credit',
+        heading: 'Pinjaman Peribadi Sehingga RM50,000',
         subheading:
-          'Kami sedia membantu dengan menawarkan pembiayaan yang cepat, mudah, dan tanpa sebarang kerumitan. Dengan proses permohonan yang ringkas dan kelulusan pantas, anda boleh mendapatkan dana yang diperlukan tepat pada masanya untuk mengurus keperluan kewangan anda.',
+          'Mohon pinjaman peribadi secara dalam talian. Semak syarat kelayakan dan hantar permohonan anda untuk semakan.',
         primaryCtaText: 'Mohon Sekarang',
         primaryCtaLink: 'mohon-pinjaman-online',
       },
+      {
+        heading: 'Loanbuddy Credit\ndi Hujung Jari Anda',
+        subheading:
+          'Permohonan pinjaman peribadi kini lebih pantas dan mudah. Muat turun aplikasi kami sekarang untuk memohon pada bila-bila masa, di mana jua.',
+        primaryCtaText: 'Ketahui Lebih Lanjut',
+        primaryCtaLink: 'loan-compare',
+        bannerImage: '/assets/images/App-banners-No-Copy.png',
+      },
     ],
     hero: {
-      heading: 'Selamat Datang ke Loanbuddy Credit',
+      heading: 'Pinjaman Peribadi Sehingga RM50,000',
       subheading:
-        'Kami sedia membantu dengan menawarkan pembiayaan yang cepat, mudah, dan tanpa sebarang kerumitan. Dengan proses permohonan yang ringkas dan kelulusan pantas, anda boleh mendapatkan dana yang diperlukan tepat pada masanya untuk mengurus keperluan kewangan anda.',
+        'Mohon pinjaman peribadi secara dalam talian. Semak syarat kelayakan dan hantar permohonan anda untuk semakan.',
       primaryCtaText: 'Mohon Sekarang',
       primaryCtaLink: 'mohon-pinjaman-online',
     },
@@ -67,13 +75,13 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Pinjaman Peribadi Online',
             itemDescription:
-              'Mohon pinjaman peribadi dengan mudah dan pantas melalui permohonan atas talian.',
+              'Semak syarat kelayakan dan mohon pinjaman peribadi secara dalam talian.',
             itemLink: 'pinjaman-peribadi-kl-sarawak',
           },
           {
             itemTitle: 'Pinjaman Tambah Nilai',
             itemDescription:
-              'Pinjaman peribadi tidak mencukupi? Pinjaman Tambah Nilai boleh selesaikan masalah anda.',
+              'Permohonan pinjaman tambah nilai tertakluk pada syarat kelayakan dan kelulusan.',
             itemLink: 'pinjaman-koperasi',
           },
         ],
@@ -94,7 +102,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Kelulusan Pantas',
             itemDescription:
-              'Kelulusan permohonan pinjaman dalam masa 1-2 hari bekerja dan pindahan wang pada hari yang sama selepas permohonan diluluskan.',
+              'Kelulusan permohonan pinjaman dalam masa 1-3 hari bekerja dan pindahan wang pada hari yang sama selepas permohonan diluluskan.',
           },
         ],
       },
@@ -221,7 +229,7 @@ export const defaultPagesData: DefaultPageData[] = [
           },
           {
             itemTitle: 'Tempoh Pinjaman',
-            itemDescription: 'Tempoh pinjaman fleksibel dari 12 bulan sehingga 60 bulan.',
+            itemDescription: 'Tempoh pinjaman fleksibel dari 12 bulan sehingga 60 bulan',
           },
           {
             itemTitle: 'Tiada Pegang Kad ATM',
@@ -230,7 +238,7 @@ export const defaultPagesData: DefaultPageData[] = [
           {
             itemTitle: 'Kelulusan Pantas',
             itemDescription:
-              'Kelulusan permohonan pinjaman dalam masa 1-2 hari bekerja dan pindahan wang pada hari yang sama',
+              'Kelulusan permohonan pinjaman dalam masa 1-3 hari bekerja dan pindahan wang pada hari yang sama',
           },
           {
             itemTitle: 'Pemberi Pinjaman Berlesen',
@@ -293,7 +301,7 @@ export const defaultPagesData: DefaultPageData[] = [
       primaryCtaText: 'Kirim Mesej',
       primaryCtaLink: '#subscribeForm',
       secondaryCtaText:
-        'https://www.google.com/maps/d/u/0/embed?mid=1u9eA-xFNCD0Ddtd3HYLSnCgvoWwOZgw',
+        'https://www.google.com/maps/d/embed?mid=1_Q6pIm1rAxMyXKvZ4nAlypvYi3L9ruM',
     },
     sections: [
       {
@@ -386,11 +394,11 @@ export const defaultPagesData: DefaultPageData[] = [
     title: 'Mohon Pinjaman Online (Apply Form)',
     slug: 'mohon-pinjaman-online',
     hero: {
-      badgeText: 'Selamat Datang ke Loanbuddy Credit!',
-      heading: 'Pinjaman Peribadi Sehingga RM50,000\nMohon Hari ini!',
+      badgeText: 'Borang Permohonan Pinjaman Peribadi',
+      heading: 'Mohon Pinjaman Peribadi Sehingga RM50,000!',
       subheading:
-        'Satu Langkah mudah untuk mencapai kestabilan kewangan yang anda perlukan. Pilih Loanbuddy Credit!',
-      primaryCtaText: 'Hantar',
+        'Lengkapkan borang di bawah untuk menghantar permohonan anda bagi semakan.',
+      primaryCtaText: 'Hantar Permohonan',
       primaryCtaLink: '#applyForm',
       secondaryCtaText:
         'Permohonan pinjaman hanya terbuka untuk warganegara Malaysia sahaja.',
@@ -398,7 +406,7 @@ export const defaultPagesData: DefaultPageData[] = [
     sections: [
       {
         sectionBadge: 'Dokumen & Panduan',
-        sectionTitle: 'Apa yang anda perlukan untuk memohon?',
+        sectionTitle: 'Dokumen yang Diperlukan',
         sectionDescription: 'Dokumen Diperlukan Untuk Permohonan',
         items: [
           {
@@ -421,6 +429,217 @@ export const defaultPagesData: DefaultPageData[] = [
     },
   },
   {
+    title: 'Perkhidmatan Kami (Our Services)',
+    slug: 'perkhidmatan-kami',
+    hero: {
+      badgeText: 'Perkhidmatan Pinjaman',
+      heading: 'Terokai Perkhidmatan Pinjaman Online:\nPinjaman Peribadi Online dan Pinjaman Tambah Nilai',
+      subheading:
+        'Loanbuddy Credit menyediakan perkhidmatan pinjaman kewangan peribadi untuk anda yang mencari penyelesaian masalah kewangan. Kami amat memahami keperluan anda dan sentiasa bersedia untuk membantu anda dengan perkhidmatan kewangan yang memuaskan dan berbaloi.\n\nMatlamat kami adalah untuk memberikan bantuan kewangan yang telus, adil, dan mengikut keperluan individu.\n\nJangan bimbang, maklumat peribadi anda dijamin selamat dan terpelihara! Keselamatan data anda adalah keutamaan kami.',
+      primaryCtaText: 'Mohon Sekarang',
+      primaryCtaLink: 'mohon-pinjaman-online',
+      heroImage: '/assets/images/banner/home-mohon/white-3d-bg.webp',
+    },
+    sections: [
+      {
+        sectionBadge: 'Perkhidmatan',
+        sectionTitle: 'Perkhidmatan Pinjaman Loanbuddy Credit',
+        sectionDescription:
+          'Pilih perkhidmatan pinjaman yang bersesuaian dengan keperluan kewangan anda.',
+        items: [],
+      },
+      {
+        sectionBadge: 'Kelebihan',
+        sectionTitle: 'Pinjaman Peribadi Online',
+        sectionDescription:
+          'Dalam kehidupan yang moden, hampir setiap keperluan memerlukan peruntukan kewangan yang mencukupi. Sama ada untuk situasi kecemasan, pembiayaan pendidikan anak, pengurusan bil bulanan, atau keperluan gaya hidup, pinjaman peribadi online kami direka untuk memastikan anda mendapat akses kepada dana yang diperlukan tepat pada waktunya.',
+        items: [
+          {
+            itemTitle: 'Kelulusan Pantas',
+            itemDescription:
+              'Permohonan pinjaman peribadi Loanbuddy Credit boleh dibuat sepenuhnya secara online, dari mana-mana lokasi yang selesa untuk anda. Hanya isi maklumat ringkas, dan dengan dokumen lengkap, kelulusan boleh diperoleh secepat 1-3 hari bekerja*\n\n*Tertakluk kepada penilaian dan saringan individu.',
+            itemImage: '/assets/images/permohonan-mudah.png',
+          },
+          {
+            itemTitle: 'Syarat-Syarat Fleksibel',
+            itemDescription:
+              'Syarat-syarat fleksibel Loanbuddy Credit direka untuk memenuhi keperluan pelbagai lapisan masyarakat. Dari tempoh pembayaran balik hingga syarat umur dan pendapatan, setiap permohonan dipertimbangkan secara peribadi dan profesional agar selaras dengan keperluan kewangan individu.',
+            itemImage: '/assets/images/syarat-fleksibel.png',
+          },
+          {
+            itemTitle: 'Tidak Memegang Kad ATM',
+            itemDescription:
+              'Loanbuddy Credit tidak memegang sebarang kad ATM atau kad pengenalan dari peminjaman-peminjam kami, sesuai dan selaras dengan standard prosedur di bawah Kementerian Perumahanan dan Kerajaan Tempatan (KPKT).',
+            itemImage: '/assets/images/kad-atm-2.png',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Syarat & Terma',
+        sectionTitle: 'Syarat Pinjaman Fleksibel Kami',
+        sectionDescription:
+          'Syarat permohonan yang mudah difahami dan mesra pelanggan.',
+        items: [
+          {
+            itemTitle: 'Jumlah Pinjaman',
+            itemDescription:
+              'Pinjaman boleh dibuat dari serendah RM1,000 hingga maksimum RM50,000, tertakluk kepada kelayakan dan penilaian kredit.',
+          },
+          {
+            itemTitle: 'Bayaran Balik Fleksibel',
+            itemDescription:
+              'Bayaran balik yang fleksibel tanpa caj penyelesaian awal. Selesaikan pinjaman anda pada bila-bila masa dalam tempoh pinjaman, memberikan anda kawalan penuh ke atas kewangan dan kebebasan untuk melangsaikan pinjaman mengikut kemampuan anda.',
+          },
+          {
+            itemTitle: 'Pembayaran dalam Talian',
+            itemDescription:
+              'Kemudahan pembayaran dalam talian melalui Direct Debit, pemindahan bank dalam talian, dan JomPay tersedia agar bayaran balik pinjaman anda dapat dilakukan dengan lebih senang.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Tambah Nilai',
+        sectionTitle: 'Pinjaman Tambah Nilai',
+        sectionDescription:
+          'Pinjaman Tambah Nilai Loanbuddy Credit ditawar khusus kepada pelanggan sedia ada yang memerlukan kewangan tambahan. Produk ini mengekalkan komitmen kami terhadap kemudahan, ketelusan dan kebolehpercayaan.',
+        sectionImage: '/assets/images/ladybug-holding-phone.png',
+        items: [
+          {
+            itemTitle: 'Integrasi Lancar',
+            itemDescription:
+              'Nikmati akses kemudahan Pinjaman Tambah Nilai melalui aplikasi kami atau hubungi khidmat pelanggan Loanbuddy Credit untuk bantuan segera.',
+            itemImage: '/assets/images/integrasi-lancar.png',
+          },
+          {
+            itemTitle: 'Terma Pembayaran Balik Lanjutan',
+            itemDescription:
+              'Jadual pembayaran balik yang dikemas kini akan dikeluarkan selepas kelulusan Pinjaman Tambah Nilai.',
+            itemImage: '/assets/images/terma-pembayaran.png',
+          },
+          {
+            itemTitle: 'Pengecualian Faedah Tertunggak',
+            itemDescription:
+              'Faedah tertunggak daripada pinjaman asal akan diketepikan (waived).',
+            itemImage: '/assets/images/pengecualian-faedah.png',
+          },
+          {
+            itemTitle: 'Permohonan Semula Lancar',
+            itemDescription:
+              'Mudah untuk menambah pinjaman sedia ada anda dengan permohonan semula yang pantas.',
+            itemImage: '/assets/images/permohonan-semula-lancar.png',
+          },
+          {
+            itemTitle: 'Jumlah Pinjaman Lebih Besar',
+            itemDescription:
+              'Nikmati pembiayaan yang lebih tinggi tanpa peningkatan kadar faedah.',
+            itemImage: '/assets/images/jumlah-pinjaman-besar.png',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Kelayakan',
+        sectionTitle: 'Siapa yang Boleh Memohon?',
+        sectionDescription:
+          'Pinjaman online mudah lulus Loanbuddy Credit memberikan kemudahan permohonan dengan syarat yang fleksibel, memastikan anda dapat mengakses pembiayaan dengan cepat dan mudah.',
+        items: [
+          {
+            itemTitle: 'Umur Pemohon',
+            itemDescription:
+              'Pemohon yang berumur antara 18 hingga 60 tahun, mempunyai bukti kewarganegaraan Malaysia, serta bekerja dan menetap di Malaysia.',
+          },
+          {
+            itemTitle: 'Keperluan Pendapatan',
+            itemDescription:
+              'Dengan syarat pendapatan kasar bulanan serendah RM1,700, Loanbuddy Credit menawarkan pinjaman yang mesra pelanggan dan mudah diakses di Malaysia.',
+          },
+          {
+            itemTitle: 'Pengecualian',
+            itemDescription:
+              'Pemohon tidak boleh diisytiharkan muflis atau terdedah kepada aktiviti politik. Individu yang bekerja secara bebas (freelance) juga tidak layak memohon.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Langkah Permohonan',
+        sectionTitle: 'Proses Permohonan Mudah dan Tanpa Kerumitan',
+        sectionDescription:
+          'Permohonan pinjaman online mudah lulus Loanbuddy Credit boleh dilakukan sepenuhnya dalam talian, dengan langkah-langkah yang mudah dan efisien.',
+        items: [
+          {
+            itemTitle: 'Langkah 1: Maklumat Pemohon',
+            itemDescription:
+              'Sila berikan butiran asas dan maklumat hubungan anda bagi membolehkan kami menghubungi anda.',
+          },
+          {
+            itemTitle: 'Langkah 2: Lampirkan Dokumen',
+            itemDescription:
+              'Sila muat naik salinan MyKad dan penyata gaji / bank / KWSP terkini bagi tujuan pengesahan.',
+          },
+          {
+            itemTitle: 'Langkah 3: Proses Kelulusan',
+            itemDescription:
+              'Loanbuddy Credit akan menyemak kelayakan kredit anda dengan mengambil kira nisbah hutang kepada pendapatan dan keadaan kewangan semasa.',
+          },
+          {
+            itemTitle: 'Langkah 4: Tandatangan Kontrak dalam Talian',
+            itemDescription:
+              'Semak serta sahkan maklumat anda dan berikan tandatangan secara dalam talian untuk melengkapkan proses permohonan dalam talian.',
+          },
+          {
+            itemTitle: 'Langkah 5: Terima Dana',
+            itemDescription:
+              'Dana pinjaman akan dikreditkan ke akaun berdaftar anda dalam tempoh 24 jam bekerja selepas perjanjian ditandatangani secara dalam talian.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Komitmen Kami',
+        sectionTitle: 'Komitmen Kami kepada Anda',
+        sectionDescription:
+          'Perkhidmatan pembiayaan yang selamat, pantas dan dipercayai.',
+        items: [
+          {
+            itemTitle: 'Permohonan Mudah',
+            itemDescription:
+              'Loanbuddy Credit menekankan kecekapan dalam perkhidmatan. Proses permohonan direka untuk disiapkan dalam beberapa minit dengan keperluan dokumentasi yang minimum, memastikan pengalaman yang lancar dan mesra pelanggan.',
+          },
+          {
+            itemTitle: 'Wang Tunai Segera',
+            itemDescription:
+              'Loanbuddy Credit komited untuk pemprosesan yang pantas, dengan purata kelulusan dalam tempoh tiga hari bekerja dan/atau secepat 24 jam.\n\n*Bergantung kepada kelengkapan dokumen.',
+          },
+          {
+            itemTitle: 'Penyedia yang Dipercayai',
+            itemDescription:
+              'Loanbuddy Credit didaftarkan di bawah SSM dan dilesenkan mengikut Akta Peminjam Wang serta oleh KPKT. Loanbuddy Credit memastikan setiap transaksi dijalankan selamat, terjamin, dan tahap ketelusan yang tinggi.',
+          },
+          {
+            itemTitle: 'Warisan Amanah dan Kepakaran',
+            itemDescription:
+              'Loanbuddy Credit Sdn. Bhd. (“Loanbuddy Credit”) ditubuhkan dan beroperasi sejak 2009. Sebelum ini dikenali sebagai Azio Credit, Loanbuddy Credit membawa kepakaran dalam industri pinjaman untuk menyediakan sokongan kewangan yang dipercayai kepada peminjam.',
+          },
+          {
+            itemTitle: 'Berlesen dan Diperakui Sepenuhnya',
+            itemDescription:
+              'Loanbuddy Credit berlesen sepenuhnya di bawah Kementerian Perumahanan dan Kerajaan Tempatan (KPKT) sebagai penyedia pinjaman dan perkhidmatan kewangan sejak tahun 2009.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Mulakan Sekarang',
+        sectionTitle: 'Mulakan Perjalanan Kewangan Anda dengan Loanbuddy Credit',
+        sectionDescription:
+          'Sama ada untuk kecemasan atau mendapatkan pembiayaan tambahan bagi mencapai matlamat hidup anda, Loanbuddy Credit adalah rakan kongsi dipercayai anda dalam memastikan kestabilan kewangan dan ketenangan fikiran.\n\nMohon dalam talian sekarang dan nikmati kemudahan, fleksibiliti, dan kebolehpercayaan yang kami tawarkan. Sertai kami dan rasai bagaimana perkhidmatan pinjaman Loanbuddy Credit dapat membantu merealisasikan impian kewangan anda.',
+        items: [],
+      },
+    ],
+    seo: {
+      metaTitle: 'Perkhidmatan Kami - Pinjaman Peribadi & Tambah Nilai | Loanbuddy Credit',
+      metaDescription:
+        'Terokai perkhidmatan pinjaman kewangan peribadi dan pinjaman tambah nilai atas talian dengan kelulusan pantas dari Loanbuddy Credit.',
+    },
+  },
+  {
     title: 'Pinjaman Peribadi',
     slug: 'pinjaman-peribadi',
     hero: {
@@ -440,7 +659,7 @@ export const defaultPagesData: DefaultPageData[] = [
         items: [
           {
             itemTitle: 'Kadar Faedah',
-            itemDescription: 'Kadar faedah 1.5% sebulan atau 18% setahun',
+            itemDescription: 'Kadar faedah 1.5% sebulan atau 18% setahun (tetap)',
           },
           {
             itemTitle: 'Amaun Pinjaman',
@@ -448,27 +667,22 @@ export const defaultPagesData: DefaultPageData[] = [
           },
           {
             itemTitle: 'Tempoh Pinjaman',
-            itemDescription: 'Tempoh pinjaman fleksibel 12 hingga 60 bulan',
+            itemDescription:
+              'Tempoh pinjaman fleksibel dari 12 bulan sehingga 60 bulan',
           },
           {
             itemTitle: 'Kad ATM',
-            itemDescription: 'Tidak pegang kad ATM',
+            itemDescription: 'Tidak pegang kad ATM, tiada bayaran pendahuluan',
           },
           {
             itemTitle: 'Kelulusan Pantas',
-            itemDescription: 'Kelulusan dalam masa 1-2 hari bekerja',
+            itemDescription:
+              'Kelulusan permohonan pinjaman dalam masa 1-3 hari bekerja dan pindahan wang pada hari yang sama',
           },
           {
             itemTitle: 'Pemberi Pinjaman Berlesen',
-            itemDescription: 'Pemberi pinjaman berlesen di bawah KPKT',
-          },
-          {
-            itemTitle: 'Pindahan Hari Sama',
-            itemDescription: 'Kelulusan dan pemindahan pada hari yang sama',
-          },
-          {
-            itemTitle: 'Permohonan Mudah',
-            itemDescription: 'Permohonan mudah, pantas dan efisien',
+            itemDescription:
+              'Pemberi pinjaman berlesen di bawah Kementerian Perumahan dan Kerajaan Tempatan (KPKT)',
           },
         ],
       },
@@ -556,7 +770,7 @@ export const defaultPagesData: DefaultPageData[] = [
         sectionDescription:
           'Pinjaman Tambah Nilai merupakan pinjaman di mana anda boleh tambah ke atas pinjaman sedia ada anda.\n\n- Top up pinjaman sedia ada anda untuk menampung keperluan kewangan tambahan.\n- Sebarang faedah tertunggak daripada pinjaman terdahulu akan dikecualikan selepas pinjaman tambah nilai anda diluluskan.\n\nTiada caj tambahan atau tersembunyi, menjadikan proses lebih mudah dan lancar.',
         videoUrl:
-          'https://drive.google.com/file/d/1i2ifqzZ7n0sjni1v9hsa3Asf9gBup8Xv/preview',
+          'https://youtu.be/uYYwAh_Ixho?si=4geteCd2hzkKW2tH',
         items: [],
       },
       {
@@ -814,6 +1028,90 @@ export const defaultPagesData: DefaultPageData[] = [
         'Ketahui tips kewangan terkini, strategi penyatuan hutang, dan panduan pinjaman peribadi di Loanbuddy Credit.',
     },
   },
+  {
+    title: 'Aplikasi Mudah Alih (Mobile App)',
+    slug: 'loan-compare',
+    hero: {
+      badgeText: 'Aplikasi Mudah Alih',
+      heading: 'Loanbuddy Credit\ndi Hujung Jari Anda',
+      subheading:
+        'Permohonan pinjaman peribadi kini lebih pantas dan mudah. Muat turun aplikasi kami sekarang untuk memohon pada bila-bila masa, di mana jua.',
+      primaryCtaText: 'Ketahui Lebih Lanjut',
+      primaryCtaLink: '#download',
+      heroImage: '/assets/images/App-banners-No-Copy.png',
+    },
+    sections: [
+      {
+        sectionBadge: 'Ciri-Ciri Utama',
+        sectionTitle:
+          'Aplikasi Loanbuddy Credit Kini Tersedia di Google Play & Apple App Store - Permohonan Pinjaman Anda Kini Lebih Mudah & Pantas!',
+        sectionDescription:
+          'Dengan sukacitanya kami ingin memaklumkan bahawa Aplikasi Mudah Alih Loanbuddy Credit kini tersedia untuk dimuat turun di Google Play Store & Apple App Store!\n\nTidak kira anda pelanggan baharu atau pelanggan sedia ada, aplikasi ini direka untuk memudahkan anda memohon pinjaman peribadi, memantau status permohonan dan mengurus pinjaman anda. Semuanya tersedia di hujung jari!\n\nCiri-ciri utama aplikasi Loanbuddy Credit:',
+        items: [
+          {
+            itemTitle: 'Permohonan Pinjaman Segera',
+            itemDescription: 'Mohon pinjaman peribadi secara pantas terus melalui aplikasi.',
+            itemImage: '/assets/images/permohonan-segera.png',
+          },
+          {
+            itemTitle: 'Pantau Status Permohonan',
+            itemDescription: 'Semak perkembangan status permohonan pinjaman anda dalam masa nyata.',
+            itemImage: '/assets/images/pantau-status-permohonan.png',
+          },
+          {
+            itemTitle: 'Notifikasi Segera',
+            itemDescription: 'Terima kemas kini segera mengenai status kelulusan dan pemindahan dana.',
+            itemImage: '/assets/images/notifikasi-segera.png',
+          },
+          {
+            itemTitle: 'Reka Bentuk Mesra Pengguna',
+            itemDescription: 'Antara muka intuitif yang mudah digunakan oleh sesiapa sahaja.',
+            itemImage: '/assets/images/reka-bentuk-mesra.png',
+          },
+          {
+            itemTitle: 'Sokongan Pelanggan Terus dari Aplikasi',
+            itemDescription: 'Hubungi pasukan sokongan pelanggan kami secara terus bila-bila masa.',
+            itemImage: '/assets/images/sokongan-pelanggan.png',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Kenapa Pilih',
+        sectionTitle: 'Kenapa Pilih Loanbuddy Credit?',
+        sectionDescription:
+          'Sebagai rakan pinjaman peribadi anda yang diyakini di Malaysia, Loanbuddy Credit menawarkan proses yang pantas, syarat yang telus dan bantuan khidmat pelanggan yang unggul. Kini, segalanya lebih mudah dengan adanya aplikasi Loanbuddy Credit!\n\nUrus pinjaman anda dengan selamat, cepat dan fleksibel secara terus melalui telefon pintar anda, pada bila-bila masa, di mana sahaja anda berada.',
+        items: [],
+      },
+      {
+        sectionBadge: 'Panduan Muat Turun',
+        sectionTitle: 'Muat Turun Aplikasi Loanbuddy Credit',
+        sectionDescription:
+          'Muat turun sekarang di Google Play & Apple App Store dan nikmati kemudahan mengurus pinjaman di hujung jari anda!',
+        items: [
+          {
+            itemTitle: 'Langkah 1',
+            itemDescription: 'Buka Google Play atau Apple App Store di peranti anda.',
+            itemImage: '/assets/images/icon-langkah-1-app.png',
+          },
+          {
+            itemTitle: 'Langkah 2',
+            itemDescription: 'Cari "Loanbuddy Credit".',
+            itemImage: '/assets/images/icon-langkah-2-app.png',
+          },
+          {
+            itemTitle: 'Langkah 3',
+            itemDescription: 'Muat turun aplikasi "Loanbuddy Credit".',
+            itemImage: '/assets/images/icon-langkah-3-app.png',
+          },
+        ],
+      },
+    ],
+    seo: {
+      metaTitle: 'Aplikasi Mudah Alih Loanbuddy Credit - Muat Turun Sekarang',
+      metaDescription:
+        'Muat turun aplikasi mudah alih Loanbuddy Credit di Google Play & App Store untuk memohon pinjaman peribadi secara pantas dan selamat.',
+    },
+  },
 ]
 
 export const defaultPagesDataMs = defaultPagesData
@@ -824,17 +1122,17 @@ export const defaultPagesDataEn: DefaultPageData[] = [
     slug: 'home',
     banners: [
       {
-        heading: 'Easy & Fast Personal Loans Up To RM50,000',
+        heading: 'Personal Loan Up to RM50,000',
         subheading:
-          'We are here to help by offering quick, easy, and hassle-free financing solutions tailored for you. With a simple application process and fast approval, you can obtain the funds you need right on time to manage your finances.',
+          'Apply for a personal loan online. Check eligibility requirements and submit your application for review.',
         primaryCtaText: 'Apply Now',
         primaryCtaLink: 'mohon-pinjaman-online',
       },
     ],
     hero: {
-      heading: 'Easy & Fast Personal Loans Up To RM50,000',
+      heading: 'Personal Loan Up to RM50,000',
       subheading:
-        'We are here to help by offering quick, easy, and hassle-free financing solutions tailored for you.',
+        'Apply for a personal loan online. Check eligibility requirements and submit your application for review.',
       primaryCtaText: 'Apply Now',
       primaryCtaLink: 'mohon-pinjaman-online',
     },
@@ -845,13 +1143,13 @@ export const defaultPagesDataEn: DefaultPageData[] = [
           {
             itemTitle: 'Online Personal Loan',
             itemDescription:
-              'Simple, fast, and transparent personal loan applications up to RM50,000.',
+              'Check eligibility requirements and apply for an online personal loan.',
             itemLink: 'pinjaman-peribadi-kl-sarawak',
           },
           {
             itemTitle: 'Top Up Loan',
             itemDescription:
-              'Top up your existing loan for emergency cash requirements anytime.',
+              'Top-up loan applications are subject to eligibility requirements and approval.',
             itemLink: 'pinjaman-koperasi',
           },
         ],
@@ -860,9 +1158,9 @@ export const defaultPagesDataEn: DefaultPageData[] = [
         sectionTitle: 'Why Choose Loanbuddy Credit?',
         items: [
           {
-            itemTitle: 'Competitive Interest Rates',
+            itemTitle: 'Credible',
             itemDescription:
-              'Affordable and transparent interest rates in compliance with KPKT regulations.',
+              'Transparent, professional and committed to optimal service - we are a licensed money lender under the Ministry of Housing and Local Government (KPKT).',
           },
           {
             itemTitle: 'Easy Application',
@@ -870,9 +1168,9 @@ export const defaultPagesDataEn: DefaultPageData[] = [
               'Simple documents, easy process. Everything is designed to make the loan process stress-free.',
           },
           {
-            itemTitle: 'Fast 24-Hour Approval',
+            itemTitle: 'Fast Approval',
             itemDescription:
-              'Quick document review and approval process within 24 hours with same-day disbursement.',
+              'Loan application approval within 1-3 business days with same-day fund transfer after the application is approved.',
           },
         ],
       },
@@ -1008,7 +1306,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
           {
             itemTitle: 'Fast Approval',
             itemDescription:
-              'Loan application approval within 1-2 business days with same-day disbursement',
+              'Loan application approval within 1-3 business days with same-day disbursement',
           },
           {
             itemTitle: 'Licensed Moneylender',
@@ -1071,7 +1369,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
       primaryCtaText: 'Send Message',
       primaryCtaLink: '#subscribeForm',
       secondaryCtaText:
-        'https://www.google.com/maps/d/u/0/embed?mid=1u9eA-xFNCD0Ddtd3HYLSnCgvoWwOZgw',
+        'https://www.google.com/maps/d/embed?mid=1_Q6pIm1rAxMyXKvZ4nAlypvYi3L9ruM',
     },
     sections: [
       {
@@ -1123,7 +1421,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
     title: 'Frequently Asked Questions (FAQ)',
     slug: 'soalan-lazim-faq',
     hero: {
-      badgeText: 'F.A.Q.',
+      badgeText: 'FAQ',
       heading: 'Frequently Asked Questions About Loanbuddy Credit',
       subheading:
         'Find detailed answers to common inquiries and get the information you need quickly.',
@@ -1164,11 +1462,11 @@ export const defaultPagesDataEn: DefaultPageData[] = [
     title: 'Online Loan Application (Apply Form)',
     slug: 'mohon-pinjaman-online',
     hero: {
-      badgeText: 'Welcome to Loanbuddy Credit!',
-      heading: 'Personal Loan Up to RM50,000\nApply Today!',
+      badgeText: 'Personal Loan Application Form',
+      heading: 'Apply for a Personal Loan Up to RM50,000!',
       subheading:
-        'One simple step to achieve the financial stability you need. Choose Loanbuddy Credit!',
-      primaryCtaText: 'Submit',
+        'Complete the form below to submit your application for review.',
+      primaryCtaText: 'Submit Application',
       primaryCtaLink: '#applyForm',
       secondaryCtaText:
         'Loan applications are only open to Malaysian citizens.',
@@ -1176,7 +1474,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
     sections: [
       {
         sectionBadge: 'Documents & Guide',
-        sectionTitle: 'What do you need to apply?',
+        sectionTitle: 'Required Documents',
         sectionDescription: 'Documents Required For Application',
         items: [
           {
@@ -1199,6 +1497,217 @@ export const defaultPagesDataEn: DefaultPageData[] = [
     },
   },
   {
+    title: 'Our Services (Perkhidmatan Kami)',
+    slug: 'perkhidmatan-kami',
+    hero: {
+      badgeText: 'Loan Services',
+      heading: 'Explore Online Loan Services:\nOnline Personal Loan and Top-Up Loan',
+      subheading:
+        'Loanbuddy Credit provides personal financial loan services for you who are looking for financial solutions. We understand your needs and are always ready to assist you with satisfying and worthwhile financial services.\n\nOur goal is to provide financial assistance that is transparent, fair, and tailored to individual needs.\n\nRest assured, your personal information is guaranteed safe and secure! Your data security is our top priority.',
+      primaryCtaText: 'Apply Now',
+      primaryCtaLink: 'mohon-pinjaman-online',
+      heroImage: '/assets/images/banner/home-mohon/white-3d-bg.webp',
+    },
+    sections: [
+      {
+        sectionBadge: 'Services',
+        sectionTitle: 'Loanbuddy Credit Loan Services',
+        sectionDescription:
+          'Choose the loan service tailored to your financial needs.',
+        items: [],
+      },
+      {
+        sectionBadge: 'Benefits',
+        sectionTitle: 'Online Personal Loan',
+        sectionDescription:
+          "In modern life, almost every need requires sufficient financial allocation. Whether for emergency situations, children's education funding, managing monthly bills, or lifestyle needs, our online personal loan is designed to ensure you get access to the funds you need right on time.",
+        items: [
+          {
+            itemTitle: 'Fast Approval',
+            itemDescription:
+              'Loanbuddy Credit personal loan applications can be made completely online, from wherever is convenient for you. Just fill in basic details, and with complete documents, approval can be obtained as fast as 1-3 working days*\n\n*Subject to individual assessment and screening.',
+            itemImage: '/assets/images/permohonan-mudah.png',
+          },
+          {
+            itemTitle: 'Flexible Terms',
+            itemDescription:
+              "Loanbuddy Credit's flexible terms are designed to meet the needs of all walks of life. From repayment tenures to age and income requirements, every application is evaluated personally and professionally to align with individual financial needs.",
+            itemImage: '/assets/images/syarat-fleksibel.png',
+          },
+          {
+            itemTitle: 'No ATM Card Retention',
+            itemDescription:
+              'Loanbuddy Credit does not hold any ATM cards or identity cards from our borrowers, strictly adhering to standard procedures under the Ministry of Housing and Local Government (KPKT).',
+            itemImage: '/assets/images/kad-atm-2.png',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Terms & Conditions',
+        sectionTitle: 'Our Flexible Loan Terms',
+        sectionDescription:
+          'Clear, customer-friendly loan conditions designed for peace of mind.',
+        items: [
+          {
+            itemTitle: 'Loan Amount',
+            itemDescription:
+              'Loans are available from as low as RM1,000 up to a maximum of RM50,000, subject to eligibility and credit assessment.',
+          },
+          {
+            itemTitle: 'Flexible Repayment',
+            itemDescription:
+              'Flexible repayment with no early settlement charges. Settle your loan at any time during the loan tenure, giving you full control over your finances and the freedom to clear your loan according to your capability.',
+          },
+          {
+            itemTitle: 'Online Payment',
+            itemDescription:
+              'Online payment facilities via Direct Debit, online bank transfer, and JomPay are available so that your loan repayments can be made more conveniently.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Top-Up Loan',
+        sectionTitle: 'Top-Up Loan',
+        sectionDescription:
+          'Loanbuddy Credit Top-Up Loan is offered specifically to existing customers who require additional financing. This product maintains our commitment to convenience, transparency, and reliability.',
+        sectionImage: '/assets/images/ladybug-holding-phone.png',
+        items: [
+          {
+            itemTitle: 'Seamless Integration',
+            itemDescription:
+              'Enjoy easy access to Top-Up Loan facilities via our app or contact Loanbuddy Credit customer service for immediate assistance.',
+            itemImage: '/assets/images/integrasi-lancar.png',
+          },
+          {
+            itemTitle: 'Extended Repayment Terms',
+            itemDescription:
+              'An updated repayment schedule will be issued upon approval of the Top-Up Loan.',
+            itemImage: '/assets/images/terma-pembayaran.png',
+          },
+          {
+            itemTitle: 'Outstanding Interest Waiver',
+            itemDescription:
+              'Outstanding interest from the original loan will be waived.',
+            itemImage: '/assets/images/pengecualian-faedah.png',
+          },
+          {
+            itemTitle: 'Seamless Reapplication',
+            itemDescription:
+              'Easily top up your existing loan with a quick and seamless reapplication.',
+            itemImage: '/assets/images/permohonan-semula-lancar.png',
+          },
+          {
+            itemTitle: 'Higher Loan Amount',
+            itemDescription:
+              'Enjoy higher financing amounts without an increase in interest rates.',
+            itemImage: '/assets/images/jumlah-pinjaman-besar.png',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Eligibility',
+        sectionTitle: 'Who Can Apply?',
+        sectionDescription:
+          'Loanbuddy Credit easy-approval online loans offer easy application with flexible terms, ensuring you can access financing quickly and conveniently.',
+        items: [
+          {
+            itemTitle: 'Applicant Age',
+            itemDescription:
+              'Applicants aged between 18 and 60 years old, with proof of Malaysian citizenship, and working and residing in Malaysia.',
+          },
+          {
+            itemTitle: 'Income Requirement',
+            itemDescription:
+              'With a minimum gross monthly income requirement of RM1,700, Loanbuddy Credit offers customer-friendly and accessible loans in Malaysia.',
+          },
+          {
+            itemTitle: 'Exclusions',
+            itemDescription:
+              'Applicants must not be declared bankrupt or politically exposed. Freelance individuals are also not eligible to apply.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Application Steps',
+        sectionTitle: 'Simple and Hassle-Free Application Process',
+        sectionDescription:
+          'Loanbuddy Credit easy-approval online loan applications can be completed entirely online, with simple and efficient steps.',
+        items: [
+          {
+            itemTitle: 'Step 1: Applicant Information',
+            itemDescription:
+              'Please provide your basic details and contact information so we can reach out to you.',
+          },
+          {
+            itemTitle: 'Step 2: Attach Documents',
+            itemDescription:
+              'Please upload a copy of your MyKad and latest salary / bank / EPF statements for verification purposes.',
+          },
+          {
+            itemTitle: 'Step 3: Approval Process',
+            itemDescription:
+              'Loanbuddy Credit will review your credit eligibility, taking into account debt-to-income ratio and current financial status.',
+          },
+          {
+            itemTitle: 'Step 4: Sign Contract Online',
+            itemDescription:
+              'Review and confirm your information and sign online to complete the digital application process.',
+          },
+          {
+            itemTitle: 'Step 5: Receive Funds',
+            itemDescription:
+              'Loan funds will be credited to your registered bank account within 24 working hours after the agreement is signed online.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Our Commitment',
+        sectionTitle: 'Our Commitment to You',
+        sectionDescription:
+          'Safe, fast, and trusted financial financing services.',
+        items: [
+          {
+            itemTitle: 'Easy Application',
+            itemDescription:
+              'Loanbuddy Credit emphasizes service efficiency. The application process is designed to be completed in minutes with minimal documentation requirements, ensuring a seamless and customer-friendly experience.',
+          },
+          {
+            itemTitle: 'Instant Cash',
+            itemDescription:
+              'Loanbuddy Credit is committed to fast processing, with an average approval within three working days and/or as fast as 24 hours.\n\n*Subject to completeness of documents.',
+          },
+          {
+            itemTitle: 'Trusted Provider',
+            itemDescription:
+              'Loanbuddy Credit is registered under SSM and licensed under the Moneylenders Act as well as by KPKT. Loanbuddy Credit ensures every transaction is conducted safely, securely, and with high transparency.',
+          },
+          {
+            itemTitle: 'Legacy of Trust and Expertise',
+            itemDescription:
+              'Loanbuddy Credit Sdn. Bhd. (“Loanbuddy Credit”) was established and operating since 2009. Formerly known as Azio Credit, Loanbuddy Credit brings deep industry expertise to provide trusted financial support to borrowers.',
+          },
+          {
+            itemTitle: 'Fully Licensed and Certified',
+            itemDescription:
+              'Loanbuddy Credit is fully licensed under the Ministry of Housing and Local Government (KPKT) as a loan and financial services provider since 2009.',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Get Started',
+        sectionTitle: 'Start Your Financial Journey with Loanbuddy Credit',
+        sectionDescription:
+          'Whether for emergencies or securing additional financing to achieve your life goals, Loanbuddy Credit is your trusted partner in ensuring financial stability and peace of mind.\n\nApply online now and enjoy the convenience, flexibility, and reliability we offer. Join us and experience how Loanbuddy Credit loan services can help realize your financial dreams.',
+        items: [],
+      },
+    ],
+    seo: {
+      metaTitle: 'Our Services - Online Personal & Top-Up Loans | Loanbuddy Credit',
+      metaDescription:
+        'Explore personal financial loan services and online top-up loans with fast approvals from Loanbuddy Credit.',
+    },
+  },
+  {
     title: 'Personal Loan',
     slug: 'pinjaman-peribadi',
     hero: {
@@ -1218,35 +1727,31 @@ export const defaultPagesDataEn: DefaultPageData[] = [
         items: [
           {
             itemTitle: 'Interest Rate',
-            itemDescription: 'Interest rate of 1.5% per month or 18% per year',
+            itemDescription:
+              'Interest rate 1.5% monthly or 18% per annum (fixed)',
           },
           {
             itemTitle: 'Loan Amount',
-            itemDescription: 'Loan amount from RM1,000 up to RM50,000',
+            itemDescription: 'Loan amounts from RM1,000 up to RM50,000',
           },
           {
             itemTitle: 'Loan Tenure',
-            itemDescription: 'Flexible loan tenure 12 to 60 months',
+            itemDescription:
+              'Flexible loan tenure from 12 months up to 60 months',
           },
           {
-            itemTitle: 'ATM Card',
-            itemDescription: 'No ATM card holding',
+            itemTitle: 'No ATM Card Retention',
+            itemDescription: 'No ATM card retention, no upfront fees',
           },
           {
             itemTitle: 'Fast Approval',
-            itemDescription: 'Approval within 1-2 business days',
+            itemDescription:
+              'Loan approval within 1-3 business days with same-day fund disbursement',
           },
           {
             itemTitle: 'Licensed Moneylender',
-            itemDescription: 'Licensed moneylender under KPKT',
-          },
-          {
-            itemTitle: 'Same Day Transfer',
-            itemDescription: 'Approval and disbursement on the same day',
-          },
-          {
-            itemTitle: 'Easy Application',
-            itemDescription: 'Easy, fast, and efficient application',
+            itemDescription:
+              'Licensed moneylender under the Ministry of Housing and Local Government (KPKT)',
           },
         ],
       },
@@ -1334,7 +1839,7 @@ export const defaultPagesDataEn: DefaultPageData[] = [
         sectionDescription:
           'A Top-Up Loan is a financing facility where you can add to your existing loan.\n\n- Top up your existing loan for additional financial needs.\n- Outstanding interest from previous loan will be waived upon top-up approval.\n\nNo extra or hidden charges, ensuring a smooth process.',
         videoUrl:
-          'https://drive.google.com/file/d/1i2ifqzZ7n0sjni1v9hsa3Asf9gBup8Xv/preview',
+          'https://youtu.be/uYYwAh_Ixho?si=4geteCd2hzkKW2tH',
         items: [],
       },
       {
@@ -1592,6 +2097,90 @@ export const defaultPagesDataEn: DefaultPageData[] = [
         'Read the latest financial tips, debt consolidation strategies, and personal loan guides at Loanbuddy Credit.',
     },
   },
+  {
+    title: 'Mobile App (Loan Compare)',
+    slug: 'loan-compare',
+    hero: {
+      badgeText: 'Mobile App',
+      heading: 'Loanbuddy Credit\nat Your Fingertips',
+      subheading:
+        'Personal loan applications are now faster and easier. Download our mobile app now to apply anytime, anywhere.',
+      primaryCtaText: 'Learn More',
+      primaryCtaLink: '#download',
+      heroImage: '/assets/images/App-banners-No-Copy.png',
+    },
+    sections: [
+      {
+        sectionBadge: 'Key Features',
+        sectionTitle:
+          'Loanbuddy Credit App Is Now Available on Google Play & Apple App Store - Your Loan Application Is Now Easier & Faster!',
+        sectionDescription:
+          'We are delighted to announce that the Loanbuddy Credit Mobile App is now available for download on Google Play Store & Apple App Store!\n\nWhether you are a new applicant or an existing borrower, this app is designed to help you apply for personal loans, track application status, and manage your account seamlessly. Everything at your fingertips!\n\nKey features of the Loanbuddy Credit app:',
+        items: [
+          {
+            itemTitle: 'Instant Loan Application',
+            itemDescription: 'Apply for personal loans quickly and easily direct from the mobile app.',
+            itemImage: '/assets/images/permohonan-segera.png',
+          },
+          {
+            itemTitle: 'Track Application Status',
+            itemDescription: 'Check real-time updates on your loan application progress.',
+            itemImage: '/assets/images/pantau-status-permohonan.png',
+          },
+          {
+            itemTitle: 'Instant Notifications',
+            itemDescription: 'Receive immediate alerts on approval status and fund disbursements.',
+            itemImage: '/assets/images/notifikasi-segera.png',
+          },
+          {
+            itemTitle: 'User-Friendly Interface',
+            itemDescription: 'An intuitive and streamlined interface designed for everyone.',
+            itemImage: '/assets/images/reka-bentuk-mesra.png',
+          },
+          {
+            itemTitle: 'Direct In-App Customer Support',
+            itemDescription: 'Get dedicated customer assistance directly within the app.',
+            itemImage: '/assets/images/sokongan-pelanggan.png',
+          },
+        ],
+      },
+      {
+        sectionBadge: 'Why Choose Us',
+        sectionTitle: 'Why Choose Loanbuddy Credit?',
+        sectionDescription:
+          'As your trusted personal loan partner in Malaysia, Loanbuddy Credit offers fast processing, transparent terms, and dedicated customer support. Everything is now even more convenient with our mobile app!\n\nManage your financing securely, quickly, and flexibly right from your smartphone, whenever and wherever you need.',
+        items: [],
+      },
+      {
+        sectionBadge: 'Download Guide',
+        sectionTitle: 'Download the Loanbuddy Credit App',
+        sectionDescription:
+          'Download now on Google Play & Apple App Store and enjoy the convenience of managing your loan at your fingertips!',
+        items: [
+          {
+            itemTitle: 'Step 1',
+            itemDescription: 'Open Google Play Store or Apple App Store on your smartphone.',
+            itemImage: '/assets/images/icon-langkah-1-app.png',
+          },
+          {
+            itemTitle: 'Step 2',
+            itemDescription: 'Search for "Loanbuddy Credit".',
+            itemImage: '/assets/images/icon-langkah-2-app.png',
+          },
+          {
+            itemTitle: 'Step 3',
+            itemDescription: 'Download and install the "Loanbuddy Credit" app.',
+            itemImage: '/assets/images/icon-langkah-3-app.png',
+          },
+        ],
+      },
+    ],
+    seo: {
+      metaTitle: 'Loanbuddy Credit Mobile App - Download Now',
+      metaDescription:
+        'Download the Loanbuddy Credit mobile app on Google Play & App Store to apply for personal loans fast and securely.',
+    },
+  },
 ]
 
 export async function seedDefaultPages(payload: Payload) {
@@ -1605,6 +2194,17 @@ export async function seedDefaultPages(payload: Payload) {
       existingPages.docs.map((page: any) => [page.slug, page])
     )
 
+    const sanitizeMedia = (val: any) => {
+      if (!val) return undefined
+      if (typeof val === 'string') {
+        return /^[0-9a-fA-F]{24}$/.test(val) ? val : undefined
+      }
+      if (typeof val === 'object' && val.id) {
+        return typeof val.id === 'string' && /^[0-9a-fA-F]{24}$/.test(val.id) ? val.id : undefined
+      }
+      return undefined
+    }
+
     for (let i = 0; i < defaultPagesDataMs.length; i++) {
       const pageMs = defaultPagesDataMs[i]
       const pageEn = defaultPagesDataEn[i]
@@ -1612,9 +2212,32 @@ export async function seedDefaultPages(payload: Payload) {
 
       if (!existing) {
         // Create new page entry in MS
+        const msSections = pageMs.sections?.map((sec) => ({
+          ...sec,
+          sectionImage: sanitizeMedia(sec.sectionImage),
+          thumbnailImage: sanitizeMedia(sec.thumbnailImage),
+          items: sec.items?.map((item) => ({
+            ...item,
+            itemImage: sanitizeMedia(item.itemImage),
+          })),
+        }))
+
+        const msBanners = pageMs.banners?.map((b) => ({
+          ...b,
+          bannerImage: sanitizeMedia(b.bannerImage),
+        }))
+
         const created = await payload.create({
           collection: 'pages',
-          data: pageMs as any,
+          data: {
+            ...pageMs,
+            hero: {
+              ...pageMs.hero,
+              heroImage: sanitizeMedia(pageMs.hero?.heroImage),
+            },
+            banners: msBanners,
+            sections: msSections,
+          } as any,
           locale: 'ms',
         })
 
@@ -1623,11 +2246,14 @@ export async function seedDefaultPages(payload: Payload) {
           return {
             ...sec,
             id: currentSec?.id,
+            sectionImage: sanitizeMedia(sec.sectionImage),
+            thumbnailImage: sanitizeMedia(sec.thumbnailImage),
             items: sec.items?.map((item, iIdx) => {
               const currentItem = currentSec?.items?.[iIdx]
               return {
                 ...item,
                 id: currentItem?.id,
+                itemImage: sanitizeMedia(item.itemImage),
               }
             }),
           }
@@ -1638,6 +2264,7 @@ export async function seedDefaultPages(payload: Payload) {
           return {
             ...b,
             id: currentBanner?.id,
+            bannerImage: sanitizeMedia(b.bannerImage),
           }
         })
 
@@ -1647,6 +2274,10 @@ export async function seedDefaultPages(payload: Payload) {
           id: created.id,
           data: {
             ...pageEn,
+            hero: {
+              ...pageEn.hero,
+              heroImage: sanitizeMedia(pageEn.hero?.heroImage),
+            },
             banners: enBanners,
             sections: enSections,
           } as any,
@@ -1660,13 +2291,14 @@ export async function seedDefaultPages(payload: Payload) {
           return {
             ...defaultSec,
             id: existingSec?.id,
-            sectionImage: existingSec?.sectionImage || undefined,
+            sectionImage: sanitizeMedia(existingSec?.sectionImage || defaultSec.sectionImage),
+            thumbnailImage: sanitizeMedia(existingSec?.thumbnailImage || defaultSec.thumbnailImage),
             items: defaultSec.items?.map((defaultItem, iIdx) => {
               const existingItem = existingSec?.items?.[iIdx]
               return {
                 ...defaultItem,
                 id: existingItem?.id,
-                itemImage: existingItem?.itemImage || undefined,
+                itemImage: sanitizeMedia(existingItem?.itemImage || defaultItem.itemImage),
               }
             }),
           }
@@ -1678,7 +2310,7 @@ export async function seedDefaultPages(payload: Payload) {
             return {
               ...b,
               id: existingBanner?.id,
-              bannerImage: idx === 0 && existing.hero?.heroImage ? existing.hero.heroImage : (existingBanner?.bannerImage || b.bannerImage || undefined),
+              bannerImage: sanitizeMedia(idx === 0 && existing.hero?.heroImage ? existing.hero.heroImage : (existingBanner?.bannerImage || b.bannerImage)),
             }
           })
 
@@ -1690,7 +2322,7 @@ export async function seedDefaultPages(payload: Payload) {
             banners: updatedBannersMs,
             hero: {
               ...pageMs.hero,
-              heroImage: existing.hero?.heroImage || undefined,
+              heroImage: sanitizeMedia(existing.hero?.heroImage || pageMs.hero?.heroImage),
             },
             sections: updatedSectionsMs,
             seo: pageMs.seo,
@@ -1704,13 +2336,14 @@ export async function seedDefaultPages(payload: Payload) {
           return {
             ...defaultSec,
             id: currentSec?.id,
-            sectionImage: currentSec?.sectionImage || undefined,
+            sectionImage: sanitizeMedia(currentSec?.sectionImage || defaultSec.sectionImage),
+            thumbnailImage: sanitizeMedia(currentSec?.thumbnailImage || defaultSec.thumbnailImage),
             items: defaultSec.items?.map((defaultItem, iIdx) => {
               const currentItem = currentSec?.items?.[iIdx]
               return {
                 ...defaultItem,
                 id: currentItem?.id,
-                itemImage: currentItem?.itemImage || undefined,
+                itemImage: sanitizeMedia(currentItem?.itemImage || defaultItem.itemImage),
               }
             }),
           }
@@ -1721,7 +2354,7 @@ export async function seedDefaultPages(payload: Payload) {
           return {
             ...b,
             id: currentBanner?.id,
-            bannerImage: idx === 0 && existing.hero?.heroImage ? existing.hero.heroImage : (currentBanner?.bannerImage || b.bannerImage || undefined),
+            bannerImage: sanitizeMedia(idx === 0 && existing.hero?.heroImage ? existing.hero.heroImage : (currentBanner?.bannerImage || b.bannerImage)),
           }
         })
 
@@ -1733,7 +2366,7 @@ export async function seedDefaultPages(payload: Payload) {
             banners: updatedBannersEn,
             hero: {
               ...pageEn.hero,
-              heroImage: existing.hero?.heroImage || undefined,
+              heroImage: sanitizeMedia(existing.hero?.heroImage || pageEn.hero?.heroImage),
             },
             sections: updatedSectionsEn,
             seo: pageEn.seo,

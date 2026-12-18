@@ -6,46 +6,23 @@ import Header from "@/components/Header";
 import { getMediaUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
 
+/** Articles first published less than this many days ago get a "New" badge. */
+const NEW_BADGE_DAYS = 7;
+
+const isNewArticle = (firstPublishedAt?: string | null) => {
+  if (!firstPublishedAt) return false;
+  const age = Date.now() - Date.parse(firstPublishedAt);
+  return age >= 0 && age < NEW_BADGE_DAYS * 24 * 60 * 60 * 1000;
+};
+
 export default function BlogListingPage() {
   const { t, isEnglish, language } = useLanguage();
   const [pageData, setPageData] = useState<any>(null);
   const [posts, setPosts] = useState<any[]>([]);
+  // Nothing is shown until the real articles arrive: no built-in placeholder
+  // articles, so visitors never see an old article flash before the real list.
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [searchTerm, setSearchTerm] = useState("");
-
-  const defaultArticles = [
-    {
-      title: isEnglish ? t.blog.art1Title : "Penyatuan Hutang",
-      slug: "penyatuan-hutang-kad-kredit-2026",
-      image: "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif",
-      category: "kewangan",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-    {
-      title: isEnglish ? t.blog.art2Title : "Jenis-Jenis Pinjaman di Malaysia",
-      slug: "kesan-opr-pinjaman-peribadi",
-      image: "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.png",
-      category: "kewangan",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-    {
-      title: isEnglish
-        ? t.blog.art3Title
-        : "Kurangkan Beban Kewangan Anda dengan Penyatuan Hutang di Loanbuddy Credit",
-      slug: "pinjaman-peribadi-ccris-ptptn-2026",
-      image: "/assets/images/blog/ccris-sangkut-ptptn-ini-cara-dapat-pinjaman-2026.avif",
-      category: "kewangan",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-    {
-      title: isEnglish
-        ? t.blog.art4Title
-        : "Konvensional vs Islamik: Beza Pinjaman Peribadi Malaysia 2026",
-      slug: "beza-pinjaman-konvensional-islamik-2026",
-      image: "/assets/images/blog/konvensional-vs-islamik-beza-pinjaman-peribadi-2026.avif",
-      category: "umum",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-  ];
 
   useEffect(() => {
     // Fetch Blog Page Header Settings
@@ -56,46 +33,34 @@ export default function BlogListingPage() {
           setPageData(data.doc);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
-    // Fetch All Published Blog Posts with active locale
-    fetch(`/api/blog-posts?locale=${language}`, { cache: "no-store" })
-      .then((res) => res.json())
+    // Fetch All Published Blog Posts with active locale. On a language switch
+    // the current list stays on screen until the new one arrives.
+    let cancelled = false;
+    fetch(`/api/articles?locale=${language}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((data) => {
-        if (data && Array.isArray(data.docs) && data.docs.length > 0) {
-          setPosts(data.docs);
-        }
+        if (cancelled) return;
+        setPosts(Array.isArray(data?.docs) ? data.docs : []);
+        setStatus("ready");
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) setStatus((prev) => (prev === "ready" ? prev : "error"));
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [language]);
 
-  const defaultImageMap: Record<string, string> = {
-    "penyatuan-hutang-kad-kredit-2026": "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif",
-    "kesan-opr-pinjaman-peribadi": "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.png",
-    "pinjaman-peribadi-ccris-ptptn-2026": "/assets/images/blog/ccris-sangkut-ptptn-ini-cara-dapat-pinjaman-2026.avif",
-    "beza-pinjaman-konvensional-islamik-2026": "/assets/images/blog/konvensional-vs-islamik-beza-pinjaman-peribadi-2026.avif",
-  };
-
-  const articlesList =
-    posts.length > 0
-      ? posts.map((item: any) => {
-          const postSlug = item.slug || "blog";
-          const fallbackImg =
-            defaultImageMap[postSlug] ||
-            "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif";
-
-          return {
-            title: item.title || "",
-            slug: `/blog/${postSlug}`,
-            image: getMediaUrl(item.featuredImage, fallbackImg),
-            category: item.category || "kewangan",
-            tag: item.tag || (isEnglish ? t.blog.latestTag : "Artikel Terbaru!"),
-          };
-        })
-      : defaultArticles.map((art) => ({
-          ...art,
-          slug: `/blog/${art.slug}`,
-        }));
+  const articlesList = posts.map((item: any) => ({
+    title: item.title || "",
+    slug: `/blog/${item.slug || ""}`,
+    image: getMediaUrl(item.featuredImage),
+    category: item.category || "",
+    tag: item.tag || (isEnglish ? t.blog.latestTag : "Artikel Terbaru!"),
+    isNew: isNewArticle(item.firstPublishedAt),
+  }));
 
   const pageHeading =
     pageData?.hero?.heading || t.blog.pageHeading;
@@ -138,7 +103,7 @@ export default function BlogListingPage() {
 
       {/* Main Content */}
       <main className="page_content">
-        <section className="blog_section section_space_lg header_blog">
+        <section className="blog_section section_space_lg header_blog bg-white">
           <div className="container">
             <div className="row align-items-center mb-4">
               <div className="col-lg-6 col-mobile mb-3 mb-lg-0">
@@ -179,57 +144,113 @@ export default function BlogListingPage() {
               </div>
             </div>
 
-            <div className="row">
-              <div className="col col-mobile col-lg-12">
-                <div id="blogList">
-                  {filteredArticles.length > 0 ? (
-                    <div className="row" id="Container">
-                      {filteredArticles.map((article: any, idx: number) => (
-                        <div key={idx} className="col col-lg-6 blogPost mix ui kewangan mb-4">
-                          <div className="blog_item bg-white p-3" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-                            <div className="item_image mb-2">
-                              <a href={article.slug}>
-                                <img src={article.image} alt={article.title} className="img-fluid rounded" />
-                              </a>
-                            </div>
-                            <div className="mb-2">
-                              <ul className="meta_info_list unordered_list mb-2">
-                                <li>
-                                  <i className="fas fa-thumbtack"></i>
-                                  <span>{article.tag}</span>
-                                </li>
-                              </ul>
-                              <h3 className="item_title mb-0">
-                                <a href={article.slug} style={{ fontSize: "18px", lineHeight: "22px" }}>{article.title}</a>
-                              </h3>
-                            </div>
-                            <div className="item_content p-0 mt-3 mt-auto">
-                              <a href={article.slug} style={{ color: "red", fontWeight: "bold", textDecoration: "none" }}>
-                                {isEnglish ? t.blog.readArticle : "Baca Artikel"}
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
+            {/* Article Grid */}
+            <div id="blogList">
+              {status === "loading" ? (
+                <div className="blog-grid" aria-busy="true" aria-label={isEnglish ? "Loading articles" : "Memuatkan artikel"}>
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="blog-card blog-card-skeleton" aria-hidden="true">
+                      <div className="blog-card-img-wrap skeleton-block" />
+                      <div className="blog-card-body">
+                        <div className="skeleton-line" />
+                        <div className="skeleton-line skeleton-line-short" />
+                      </div>
                     </div>
-                  ) : (
-                    <div className="blog-empty-state">
-                      <i className="fas fa-search"></i>
-                      <h4>{isEnglish ? t.blog.emptyTitle : "Tiada artikel dijumpai"}</h4>
-                      <p>
-                        {isEnglish ? t.blog.emptyDesc : "Tiada artikel yang sepadan dengan carian"}{" "}
-                        <strong>&ldquo;{searchTerm}&rdquo;</strong>.
-                      </p>
-                      <button
-                        type="button"
-                        className="btn-reset"
-                        onClick={() => setSearchTerm("")}
-                      >
-                        {isEnglish ? t.blog.viewAll : "Lihat Semua Artikel"}
-                      </button>
-                    </div>
-                  )}
+                  ))}
                 </div>
+              ) : status === "error" ? (
+                <div className="blog-empty-state">
+                  <i className="fas fa-exclamation-circle"></i>
+                  <h4>{isEnglish ? "Articles could not be loaded" : "Artikel tidak dapat dimuatkan"}</h4>
+                  <p>{isEnglish ? "Please refresh the page to try again." : "Sila muat semula halaman untuk cuba lagi."}</p>
+                  <button type="button" className="btn-reset" onClick={() => window.location.reload()}>
+                    {isEnglish ? "Refresh" : "Muat Semula"}
+                  </button>
+                </div>
+              ) : articlesList.length === 0 ? (
+                <div className="blog-empty-state">
+                  <i className="far fa-newspaper"></i>
+                  <h4>{isEnglish ? "No articles yet" : "Belum ada artikel"}</h4>
+                  <p>{isEnglish ? "New articles will appear here soon." : "Artikel baharu akan dipaparkan di sini tidak lama lagi."}</p>
+                </div>
+              ) : filteredArticles.length > 0 ? (
+                <div id="Container" className="blog-grid">
+                  {filteredArticles.map((article: any, idx: number) => (
+                    <a
+                      key={idx}
+                      href={article.slug}
+                      className="blog-card-link"
+                      style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                    >
+                      <div className="blog-card">
+                        {/* Image with overlaid badge */}
+                        <div className="blog-card-img-wrap">
+                          {article.image && (
+                            <img
+                              src={article.image}
+                              alt={article.title}
+                              className="blog-card-img"
+                            />
+                          )}
+                          {article.isNew && (
+                            <span className="blog-card-new-badge">{t.blog.newBadge}</span>
+                          )}
+                        </div>
+                        {/* Card body */}
+                        <div className="blog-card-body">
+                          <h3 className="blog-card-title">{article.title}</h3>
+                          <span className="blog-card-read-link">
+                            {isEnglish ? t.blog.readArticle : "Baca artikel"}
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <div className="blog-empty-state">
+                  <i className="fas fa-search"></i>
+                  <h4>{isEnglish ? t.blog.emptyTitle : "Tiada artikel dijumpai"}</h4>
+                  <p>
+                    {isEnglish ? t.blog.emptyDesc : "Tiada artikel yang sepadan dengan carian"}{" "}
+                    <strong>&ldquo;{searchTerm}&rdquo;</strong>.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn-reset"
+                    onClick={() => setSearchTerm("")}
+                  >
+                    {isEnglish ? t.blog.viewAll : "Lihat Semua Artikel"}
+                  </button>
+                </div>
+              )}
+            </div>
+
+          </div>
+        </section>
+
+        {/* Call to Action Banner Section */}
+        <section
+          className="bg_blue overflow-hidden cta_banner_section animated-in"
+          style={{ backgroundImage: `url('/assets/images/banner/home-mohon/white-3d-bg.webp')` }}
+        >
+          <div className="container">
+            <div className="cta_home_new d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 text-center text-md-start">
+              <div className="text-cta-mobile">
+                <h2 className="text-white mb-1" style={{ fontSize: "25px", fontWeight: 700, lineHeight: "1.3" }}>
+                  {isEnglish ? t.home.ctaTitle : "Perlukan Pinjaman Peribadi?"}
+                </h2>
+                <p className="text-white mb-0" style={{ fontSize: "25px", fontWeight: 700, opacity: 0.95, lineHeight: "1.4" }}>
+                  {isEnglish ? t.home.ctaSubtitle : "Loanbuddy Credit Sedia Berkhidmat untuk Anda!"}
+                </p>
+              </div>
+              <div className="z-index-3 flex-shrink-0">
+                <a href="mohon-pinjaman-online" className="btn border_red_new cta_semak cta_mohon">
+                  <span>
+                    <small>{isEnglish ? t.home.applyNow : "Mohon Sekarang"}</small>
+                    <small>{isEnglish ? t.home.applyNow : "Mohon Sekarang"}</small>
+                  </span>
+                </a>
               </div>
             </div>
           </div>
@@ -238,6 +259,172 @@ export default function BlogListingPage() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Blog card responsive styles */}
+      <style>{`
+        .blog-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 28px;
+        }
+
+        .blog-card {
+          background: #fff;
+          border-radius: 10px;
+          overflow: hidden;
+          transition: box-shadow 0.2s ease, transform 0.2s ease;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .blog-card-link:hover .blog-card {
+          box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+          transform: translateY(-3px);
+        }
+
+        .blog-card-img-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 10;
+          overflow: hidden;
+          background: #eef1f6; /* shown while a picture loads, or if it has none */
+          border-radius: 10px 10px 0 0;
+        }
+
+        /* Loading cards, shown until the real articles arrive */
+        .skeleton-block,
+        .skeleton-line {
+          background: linear-gradient(90deg, #eef1f6 25%, #f7f9fc 37%, #eef1f6 63%);
+          background-size: 400% 100%;
+          animation: blog-skeleton-shimmer 1.4s ease infinite;
+        }
+        .skeleton-line {
+          height: 14px;
+          border-radius: 4px;
+          margin-bottom: 10px;
+        }
+        .skeleton-line-short {
+          width: 60%;
+        }
+        @keyframes blog-skeleton-shimmer {
+          0% { background-position: 100% 50%; }
+          100% { background-position: 0 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .skeleton-block,
+          .skeleton-line {
+            animation: none;
+          }
+        }
+
+        .blog-card-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          border-radius: 10px 10px 0 0;
+          transition: transform 0.3s ease;
+        }
+
+        .blog-card-link:hover .blog-card-img {
+          transform: scale(1.04);
+        }
+
+        .blog-card-badge {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          background: #1a3fac;
+          border-radius: 6px;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px 10px 5px 6px;
+          max-width: calc(100% - 20px);
+        }
+
+        .blog-badge-logo {
+          width: 22px;
+          height: 22px;
+          object-fit: contain;
+          flex-shrink: 0;
+          border-radius: 3px;
+        }
+
+        .blog-badge-text {
+          color: #fff;
+          font-size: 12px;
+          font-weight: 600;
+          line-height: 1.3;
+          white-space: normal;
+          word-break: break-word;
+        }
+
+        .blog-card-new-badge {
+          position: absolute;
+          right: 10px;
+          bottom: 10px;
+          background: #044BD9; /* brand blue, same as .bg_blue / .text-blue */
+          color: #fff;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          line-height: 1;
+          padding: 6px 10px;
+          border-radius: 6px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+          pointer-events: none;
+        }
+
+        .blog-card-body {
+          padding: 14px 16px 16px;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+        }
+
+        .blog-card-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: #1a1a2e;
+          line-height: 1.45;
+          margin: 0 0 12px;
+          flex: 1;
+        }
+
+        .blog-card-read-link {
+          color: #e02020;
+          font-size: 13px;
+          font-weight: 700;
+          text-decoration: none;
+          cursor: pointer;
+          display: inline-block;
+        }
+
+        @media (max-width: 991px) {
+          .blog-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+          }
+        }
+
+        @media (max-width: 575px) {
+          .blog-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+          }
+
+          .blog-card-img-wrap {
+            aspect-ratio: 16 / 9;
+          }
+
+          .blog-card-title {
+            font-size: 15px;
+          }
+        }
+      `}</style>
     </div>
   );
 }

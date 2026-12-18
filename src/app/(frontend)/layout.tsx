@@ -19,6 +19,8 @@ export const metadata: Metadata = {
 };
 
 import { LanguageProvider } from "@/context/LanguageContext";
+import UtmTracker from "@/components/UtmTracker";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export default function RootLayout({
   children,
@@ -83,6 +85,8 @@ export default function RootLayout({
         ))}
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <UtmTracker />
+        <GoogleAnalytics />
         <LanguageProvider>
           {children}
         </LanguageProvider>

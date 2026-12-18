@@ -205,6 +205,7 @@ export default function FAQPage() {
   const [pageData, setPageData] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<"all" | "umum" | "bayaran">("all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showSchedule, setShowSchedule] = useState(false);
 
   useEffect(() => {
     fetch(`/api/content?slug=soalan-lazim-faq&locale=${language}`, { cache: "no-store" })
@@ -214,15 +215,15 @@ export default function FAQPage() {
           setPageData(data.doc);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [language]);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const heroHeading = pageData?.hero?.heading || t.faqPage.heroTitle;
-  const heroSubheading = pageData?.hero?.subheading || t.faqPage.heroDesc;
+  const heroHeading = isEnglish ? t.faqPage.heroTitle : (pageData?.hero?.heading || t.faqPage.heroTitle);
+  const heroSubheading = isEnglish ? t.faqPage.heroDesc : (pageData?.hero?.subheading || t.faqPage.heroDesc);
 
   return (
     <div className="page_wrapper">
@@ -259,7 +260,7 @@ export default function FAQPage() {
             paddingBottom: "60px",
           }}
         >
-          <div className="container">
+          <div className="container px-4 lg:px-8">
             <div className="row justify-content-center">
               <div className="col-12 col-lg-10">
                 <h1
@@ -284,7 +285,7 @@ export default function FAQPage() {
           className="faq_section section_space_lg bg_white animate-fade-in-up delay-200"
           style={{ paddingTop: "50px", paddingBottom: "80px" }}
         >
-          <div className="container">
+          <div className="container px-5 px-md-4">
             {/* Pill Tabs with equal width */}
             <div className="row justify-content-center mb-5">
               <div className="col-12 col-md-11 col-lg-9">
@@ -356,7 +357,7 @@ export default function FAQPage() {
             </div>
 
             <div className="row justify-content-center">
-              <div className="col-12 col-lg-10">
+              <div className="col-12 col-md-10 col-lg-8">
                 {/* SECTION: Pertanyaan Umum */}
                 {(activeTab === "all" || activeTab === "umum") && (
                   <div className="mb-5">
@@ -384,7 +385,7 @@ export default function FAQPage() {
                             className="fw-bold mb-0 pe-3 text-start flex-grow-1"
                             style={{ color: "#0d4ed8", fontSize: "19px", lineHeight: "1.4" }}
                           >
-                            {isEnglish ? t.faqPage.faq0Q : "Sekiranya saya membuat pinjaman RM3,000. Apakah gambaran jadual pembayaran balik?"}
+                            {isEnglish ? t.faqPage.faq0Q : "Apakah contoh jadual pembayaran balik bagi pinjaman RM3,000?"}
                           </h3>
                           <FaqArrowIcon isOpen={openFaq === 0} />
                         </div>
@@ -400,20 +401,28 @@ export default function FAQPage() {
                           <div style={{ minHeight: 0 }}>
                             <div className="pt-3 text-start">
                               <p style={{ color: "#444", fontSize: "15px", lineHeight: "1.6" }}>
-                                {isEnglish ? t.faqPage.faq0Example : "Contoh Wakil:"} <br />
+                                {isEnglish ? t.faqPage.faq0Example : "Contoh Pengiraan Pinjaman:"} <br />
                                 {isEnglish ? t.faqPage.faq0Amount : "Amaun Pinjaman:"} <span className="fw-bold">{isEnglish ? t.faqPage.faq0AmountVal : "RM3,000"}</span> <br />
                                 {isEnglish ? t.faqPage.faq0Tenure : "Tempoh Pinjaman:"} <span className="fw-bold">{isEnglish ? t.faqPage.faq0TenureVal : "12 bulan"}</span> <br />
                                 {isEnglish ? t.faqPage.faq0Interest : "Kadar Faedah:"} <span className="fw-bold">{isEnglish ? t.faqPage.faq0InterestVal : "18.0% setahun"}</span> <br />
                                 {isEnglish ? t.faqPage.faq0Fees : "Fi:"} <span className="fw-bold">{isEnglish ? t.faqPage.faq0FeesVal : "Fi pesuruhjaya sumpah RM10 dan caj LHDN RM15"}</span>
                               </p>
-                              <div className="mt-3 w-100" style={{ width: "100%" }}>
-                                <img
-                                  src="/assets/images/Jadual-umum.png"
-                                  loading="lazy"
-                                  className="img-fluid rounded shadow-sm border w-100"
-                                  style={{ width: "100%", height: "auto", display: "block" }}
-                                  alt="Jadual Pembayaran Balik"
-                                />
+                              <button type="button" onClick={() => setShowSchedule((v) => !v)} aria-expanded={showSchedule} className="btn d-inline-flex align-items-center gap-2 mt-2 text-white fw-semibold" style={{ backgroundColor: "#0d4ed8", borderRadius: "50px", padding: "10px 22px", fontSize: "14px" }}>
+                                {isEnglish ? t.faqPage.faq0ViewSchedule : "Lihat Contoh Jadual Pembayaran Balik"}
+                                <span style={{ display: "inline-block", transition: "transform 0.3s", transform: showSchedule ? "rotate(180deg)" : "none" }}>&#9662;</span>
+                              </button>
+                              <div style={{ display: "grid", gridTemplateRows: showSchedule ? "1fr" : "0fr", opacity: showSchedule ? 1 : 0, transition: "grid-template-rows 0.35s ease-in-out, opacity 0.3s ease-in-out", overflow: "hidden" }}>
+                                <div style={{ minHeight: 0 }}>
+                                  <div className="mt-3 w-100" style={{ width: "100%" }}>
+                                    <img
+                                      src={isEnglish ? "/assets/images/Jadual-umum-eng.webp" : "/assets/images/Jadual-umum.webp"}
+                                      loading="lazy"
+                                      className="img-fluid rounded shadow-sm border w-100"
+                                      style={{ width: "100%", height: "auto", display: "block" }}
+                                      alt="Jadual Pembayaran Balik"
+                                    />
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -480,7 +489,7 @@ export default function FAQPage() {
                           style={{
                             display: "grid",
                             gridTemplateRows: openFaq === 2 ? "1fr" : "0fr",
-                            opacity: openFaq === 1 ? 1 : 0,
+                            opacity: openFaq === 2 ? 1 : 0,
                             transition: "grid-template-rows 0.35s ease-in-out, opacity 0.3s ease-in-out",
                             overflow: "hidden",
                           }}
@@ -562,7 +571,7 @@ export default function FAQPage() {
                                 <span className="fw-bold d-block mb-1" style={{ color: "#333", fontSize: "15px" }}>
                                   {isEnglish ? t.faqPage.faq4DocTitle : "Dokumen dan kelayakan yang diperlukan termasuk:"}
                                 </span>
-                                <ol className="ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
+                                <ol className="numbered-list ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
                                   <li>{isEnglish ? t.faqPage.faq4Doc1 : "Salinan kad pengenalan (depan dan belakang)"}</li>
                                   <li>{isEnglish ? t.faqPage.faq4Doc2 : "Penyata bank pengkreditan gaji 3 bulan terkini (format PDF)"}</li>
                                   <li>{isEnglish ? t.faqPage.faq4Doc3 : "Slip gaji 3 bulan terkini (format PDF) dan/atau"}</li>
@@ -574,7 +583,7 @@ export default function FAQPage() {
                                 <span className="fw-bold d-block mb-1" style={{ color: "#333", fontSize: "15px" }}>
                                   {isEnglish ? t.faqPage.faq4Eligibility1Title : "Kelayakan Pinjaman Peribadi Atas Talian"}
                                 </span>
-                                <ol className="ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
+                                <ol className="numbered-list ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
                                   <li>{isEnglish ? t.faqPage.faq4E1 : "Berumur antara 18 sehingga 60 tahun"}</li>
                                   <li>{isEnglish ? t.faqPage.faq4E2 : "Ada pekerjaan tetap (sektor swasta/kerajaan/GLC) dengan sekurang-kurangnya 3 bulan bekerja (dengan slip gaji dan gaji dikreditkan ke dalam akaun bank)"}</li>
                                   <li>{isEnglish ? t.faqPage.faq4E3 : "Pendapatan bulanan kasar minimum RM1,700"}</li>
@@ -587,7 +596,7 @@ export default function FAQPage() {
                                 <span className="fw-bold d-block mb-1" style={{ color: "#333", fontSize: "15px" }}>
                                   {isEnglish ? t.faqPage.faq4Eligibility2Title : "Kelayakan Pinjaman Tambah Nilai"}
                                 </span>
-                                <ol className="ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
+                                <ol className="numbered-list ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
                                   <li>{isEnglish ? t.faqPage.faq4TopUp1 : "Pelanggan yang mempunyai kontrak sedia ada dengan baki jumlah pinjaman"}</li>
                                   <li>{isEnglish ? t.faqPage.faq4TopUp2 : "Rekod pembayaran yang baik dengan Loanbuddy Credit"}</li>
                                   <li>{isEnglish ? t.faqPage.faq4TopUp3 : "Individu berumur 18 hingga 60 tahun"}</li>
@@ -840,8 +849,8 @@ export default function FAQPage() {
                         >
                           <div style={{ minHeight: 0 }}>
                             <div className="pt-3 text-start">
-                              <ol className="ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
-                                <li>
+                              <ol className="numbered-list ps-3 mb-0" style={{ color: "#444", fontSize: "15px", lineHeight: "1.7" }}>
+                                <li className="mb-2">
                                   {isEnglish
                                     ? t.pembayaran.faq4Step1
                                     : "Jika kontrak ditandatangani sebelum atau pada 14 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan seterusnya."}
@@ -991,7 +1000,7 @@ export default function FAQPage() {
                                     : "*² Loanbuddy Credit menyediakan tempoh tangguh selama 5 hari dari tarikh tamat tempoh, di mana caj pembayaran lewat tidak akan dikenakan. Namun, selepas tempoh tangguh, caj pembayaran lewat akan dikenakan termasuk 5 hari sebelumnya."}
                                 </p>
                               </div>
-                              <WhatsAppButtons />
+
                             </div>
                           </div>
                         </div>

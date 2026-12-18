@@ -12,6 +12,7 @@ export default function Home() {
   const [pageData, setPageData] = useState<any>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showSchedule, setShowSchedule] = useState<boolean>(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
@@ -115,23 +116,58 @@ export default function Home() {
       subheading: pageData?.hero?.subheading || t.home.heroSubheading,
       primaryCtaText: pageData?.hero?.primaryCtaText || t.home.heroCta,
       primaryCtaLink: pageData?.hero?.primaryCtaLink || "mohon-pinjaman-online",
-      bannerImage: pageData?.hero?.heroImage || "/assets/images/banner-1.png",
+      bannerImage: pageData?.hero?.heroImage || "/assets/images/banner-1.webp",
     },
     {
-      bannerImage: "/assets/images/banner-2.png",
+      heading: t.home.banner2Heading || "Loanbuddy Credit di Hujung Jari Anda",
+      subheading:
+        t.home.banner2Subheading ||
+        "Permohonan pinjaman peribadi kini lebih pantas dan mudah. Muat turun aplikasi kami sekarang untuk memohon pada bila-bila masa, di mana jua.",
+      primaryCtaText: t.home.banner2Cta || "Ketahui Lebih Lanjut",
+      primaryCtaLink: t.home.banner2Link || "loan-compare",
+      bannerImage: "/assets/images/App-banners-No-Copy.webp",
     },
   ];
 
   const bannerList =
     pageData?.banners && pageData.banners.length > 0
       ? pageData.banners.map((b: any, idx: number) => ({
-          ...b,
-          heading: b.heading || (idx === 0 ? (pageData?.hero?.heading || t.home.heroHeading) : undefined),
-          subheading: b.subheading || (idx === 0 ? (pageData?.hero?.subheading || t.home.heroSubheading) : undefined),
-          primaryCtaText: b.primaryCtaText || (idx === 0 ? (pageData?.hero?.primaryCtaText || t.home.heroCta) : undefined),
-          primaryCtaLink: b.primaryCtaLink || (idx === 0 ? (pageData?.hero?.primaryCtaLink || "mohon-pinjaman-online") : undefined),
-          bannerImage: b.bannerImage || (idx === 0 ? (pageData?.hero?.heroImage || "/assets/images/banner-1.png") : "/assets/images/banner-2.png"),
-        }))
+        ...b,
+        heading:
+          b.heading ||
+          (idx === 0
+            ? pageData?.hero?.heading || t.home.heroHeading
+            : idx === 1
+              ? t.home.banner2Heading || "Loanbuddy Credit di Hujung Jari Anda"
+              : undefined),
+        subheading:
+          b.subheading ||
+          (idx === 0
+            ? pageData?.hero?.subheading || t.home.heroSubheading
+            : idx === 1
+              ? t.home.banner2Subheading ||
+              "Permohonan pinjaman peribadi kini lebih pantas dan mudah. Muat turun aplikasi kami sekarang untuk memohon pada bila-bila masa, di mana jua."
+              : undefined),
+        primaryCtaText:
+          b.primaryCtaText ||
+          (idx === 0
+            ? pageData?.hero?.primaryCtaText || t.home.heroCta
+            : idx === 1
+              ? t.home.banner2Cta || "Ketahui Lebih Lanjut"
+              : undefined),
+        primaryCtaLink:
+          b.primaryCtaLink ||
+          (idx === 0
+            ? pageData?.hero?.primaryCtaLink || "mohon-pinjaman-online"
+            : idx === 1
+              ? t.home.banner2Link || "loan-compare"
+              : undefined),
+        bannerImage:
+          b.bannerImage ||
+          (idx === 0
+            ? pageData?.hero?.heroImage || "/assets/images/banner-1.webp"
+            : "/assets/images/App-banners-No-Copy.webp"),
+      }))
       : defaultBanners;
 
   useEffect(() => {
@@ -185,7 +221,7 @@ export default function Home() {
       {/* Main Content Body */}
       <main className="page_content">
         {/* Hero Section Carousel */}
-        <section className="hero-carousel">
+        <section className="hero-carousel w-full px-[15px] lg:!px-[8vw] !px-0 lg:!h-[100%]">
           <div
             className="carousel-track-container"
             onTouchStart={handleTouchStart}
@@ -202,22 +238,27 @@ export default function Home() {
             >
               {bannerList.map((banner: any, index: number) => {
                 const fallbackImg =
-                  index === 0 ? "/assets/images/banner-1.png" : "/assets/images/banner-2.png";
+                  index === 0 ? "/assets/images/banner-1.webp" : "/assets/images/App-banners-No-Copy.webp";
                 const bgImage = getMediaUrl(banner.bannerImage, fallbackImg);
                 const hasText = Boolean(
                   banner.heading || banner.subheading || banner.primaryCtaText
                 );
 
+                // Identify if this is the second banner to apply special layout
+                const isAppBanner = index === 1;
+
                 return (
                   <div
                     key={index}
-                    className={`carousel-slide slide-${index + 1} ${hasText ? "has-text-slide" : "image-only-slide"
+                    // CHANGED: Added md: prefix to layout modifiers so mobile reverts to Banner 1 standard layout. 
+                    // Added bg-[25%_center] so the mobile background frames the left side correctly.
+                    className={`carousel-slide slide-${index + 1} ${hasText ? "has-text-slide" : "image-only-slide"} ${isAppBanner ? "!bg-[8%_center] md:!bg-[center_top] md:!flex-row md:!items-center md:!justify-end md:!p-0" : ""
                       }`}
                     style={{
                       width: `${100 / bannerList.length}%`,
                       backgroundImage: `url('${bgImage}')`,
                       backgroundSize: "cover",
-                      backgroundPosition: hasText ? "center bottom" : "center center",
+                      backgroundPosition: isAppBanner ? undefined : (hasText ? "center bottom" : "center center"),
                       backgroundColor: hasText ? undefined : "#f4f6f8",
                       cursor: !hasText && banner.primaryCtaLink ? "pointer" : "default",
                     }}
@@ -227,9 +268,21 @@ export default function Home() {
                       }
                     }}
                   >
-                    {hasText && (
+                    {/* Layout for Banner 1 (Standard Layout) */}
+                    {hasText && !isAppBanner && (
                       <div className="hero-content">
-                        {banner.heading && <h1>{banner.heading}</h1>}
+                        {banner.heading && (
+                          <h1>
+                            {typeof banner.heading === "string" && banner.heading.includes("\n")
+                              ? banner.heading.split("\n").map((line: string, i: number) => (
+                                <React.Fragment key={i}>
+                                  {i > 0 && <br />}
+                                  {line}
+                                </React.Fragment>
+                              ))
+                              : banner.heading}
+                          </h1>
+                        )}
                         {banner.subheading && <p>{banner.subheading}</p>}
                         {banner.primaryCtaText && (
                           <a
@@ -239,6 +292,43 @@ export default function Home() {
                             <span>
                               <small>{banner.primaryCtaText}</small>
                               <small>{banner.primaryCtaText}</small>
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Layout specifically for Banner 2 (App Banner Layout) */}
+                    {/* On desktop the top padding grows with the window: the QR codes in the image move down as it widens */}
+                    {hasText && isAppBanner && (
+                      <div className="relative z-10 w-full lg:w-[57%] px-6 md:pl-8 lg:!pl-14 md:pr-6 pt-36 md:!pt-20 lg:!pt-[clamp(16px,calc(10vw_-_120px),96px)] lg:pb-24 pb-0 text-center md:text-left flex flex-col items-center md:!items-start h-full md:justify-start">
+                        {banner.heading && (
+                          <h1 className="text-[25px] md:text-[32px] lg:text-[35px] font-extrabold !font-[800] tracking-[-0.5px] !text-white md:!text-[#044BD9] leading-tight mb-3 !text-center md:!text-left whitespace-pre-line">
+                            {typeof banner.heading === "string" && banner.heading.includes("\n")
+                              ? banner.heading.split("\n").map((line: string, i: number) => (
+                                <React.Fragment key={i}>
+                                  {i > 0 && <br />}
+                                  {line}
+                                </React.Fragment>
+                              ))
+                              : banner.heading}
+                          </h1>
+                        )}
+
+                        {banner.subheading && (
+                          <p className="!text-[14px] md:!text-[15px] !text-white md:!text-[#424143] mb-6 md:!mb-8 font-bold md:!font-medium !max-w-[440px] !leading-relaxed lg:!leading-relaxed mx-auto md:mx-0 lg:!mx-0 !text-center md:!text-start whitespace-pre-line">
+                            {banner.subheading}
+                          </p>
+                        )}
+
+                        {banner.primaryCtaText && (
+                          <a
+                            href={banner.primaryCtaLink || "mohon-pinjaman-online"}
+                            className="group relative inline-flex h-[50px] items-start justify-center overflow-hidden rounded-full border-[2px] border-[#F20505] bg-[#F20505] px-[60px] font-bold !text-white shadow-md whitespace-nowrap transition-colors duration-300 hover:!bg-white hover:!text-[#F20505]"
+                          >
+                            <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-1/2">
+                              <small className="flex h-[50px] items-center text-[16px]">{banner.primaryCtaText}</small>
+                              <small className="flex h-[50px] items-center text-[16px]">{banner.primaryCtaText}</small>
                             </span>
                           </a>
                         )}
@@ -264,8 +354,8 @@ export default function Home() {
         </section>
 
         {/* Mascot Divider */}
-        <div className="mascot-divider d-none d-lg-block">
-          <img src="/assets/images/ladybird-1.png" alt="Loanbuddy Mascot" />
+        <div className="mascot-divider">
+          <img src="/assets/images/ladybird-1.webp" alt="Loanbuddy Mascot" />
         </div>
 
         {/* Services Section */}
@@ -275,23 +365,23 @@ export default function Home() {
             {
               itemTitle: t.home.service1Title,
               itemDescription: t.home.service1Desc,
-              image: "/assets/images/fimage2.png",
+              image: "/assets/images/fimage2.webp",
               itemLink: "pinjaman-peribadi-kl-sarawak",
             },
             {
               itemTitle: t.home.service2Title,
               itemDescription: t.home.service2Desc,
-              image: "/assets/images/fimage1.png",
+              image: "/assets/images/fimage1.webp",
               itemLink: "pinjaman-koperasi",
             },
           ];
           const serviceItems =
             servicesSection?.items && servicesSection.items.length > 0
               ? servicesSection.items.map((item: any, idx: number) => ({
-                  ...item,
-                  itemTitle: item.itemTitle || (idx === 0 ? t.home.service1Title : t.home.service2Title),
-                  itemDescription: item.itemDescription || (idx === 0 ? t.home.service1Desc : t.home.service2Desc),
-                }))
+                ...item,
+                itemTitle: item.itemTitle || (idx === 0 ? t.home.service1Title : t.home.service2Title),
+                itemDescription: item.itemDescription || (idx === 0 ? t.home.service1Desc : t.home.service2Desc),
+              }))
               : defaultServices;
 
           return (
@@ -300,7 +390,7 @@ export default function Home() {
 
               <div className="services-grid">
                 {serviceItems.map((item: any, idx: number) => {
-                  const fallbackImg = idx === 0 ? "/assets/images/fimage2.png" : "/assets/images/fimage1.png";
+                  const fallbackImg = idx === 0 ? "/assets/images/fimage2.webp" : "/assets/images/fimage1.webp";
                   const fallbackLink = idx === 0 ? "pinjaman-peribadi-kl-sarawak" : "pinjaman-koperasi";
                   const itemHref = item.itemLink || item.link || fallbackLink;
                   const imageUrl = getMediaUrl(item.itemImage, fallbackImg);
@@ -367,10 +457,10 @@ export default function Home() {
           const cards =
             whyChooseSection?.items && whyChooseSection.items.length > 0
               ? whyChooseSection.items.map((card: any, idx: number) => ({
-                  ...card,
-                  itemTitle: card.itemTitle || defaultCards[idx]?.itemTitle || "",
-                  itemDescription: card.itemDescription || defaultCards[idx]?.itemDescription || "",
-                }))
+                ...card,
+                itemTitle: card.itemTitle || defaultCards[idx]?.itemTitle || "",
+                itemDescription: card.itemDescription || defaultCards[idx]?.itemDescription || "",
+              }))
               : defaultCards;
 
           return (
@@ -454,44 +544,44 @@ export default function Home() {
           const testimonialSection = pageData?.sections?.[2];
           const defaultTestimonials = isEnglish
             ? [
-                {
-                  itemTitle: "Mr. Samsudin",
-                  itemDescription:
-                    "Staff was very helpful and all my questions were answered patiently with great professionalism.",
-                },
-                {
-                  itemTitle: "Fatimah binti Said",
-                  itemDescription: "Very efficient in terms of approval. Kept me updated throughout.",
-                },
-                {
-                  itemTitle: "Mr. Wong",
-                  itemDescription:
-                    "The process is very fast... and friendly staff.. they will guide from a-z so no need worry bc they will not leave u hanging.",
-                },
-              ]
+              {
+                itemTitle: "Mr. Samsudin",
+                itemDescription:
+                  "Staff was very helpful and all my questions were answered patiently with great professionalism.",
+              },
+              {
+                itemTitle: "Fatimah binti Said",
+                itemDescription: "Very efficient in terms of approval. Kept me updated throughout.",
+              },
+              {
+                itemTitle: "Mr. Wong",
+                itemDescription:
+                  "The process is very fast... and friendly staff.. they will guide from a-z so no need worry bc they will not leave u hanging.",
+              },
+            ]
             : [
-                {
-                  itemTitle: "Encik Samsudin",
-                  itemDescription:
-                    "Staf sangat membantu dan soalan saya semua dijawab dengan penuh kesabaran dan boleh nampak staf tau apa yang dia nak sampaikan.",
-                },
-                {
-                  itemTitle: "Fatimah binti Said",
-                  itemDescription: "Sgt efisien dr segi kelulusan. Sentiasa bagi update.",
-                },
-                {
-                  itemTitle: "Mr. Wong",
-                  itemDescription:
-                    "The process is very fast... and friendly staff.. they will guide from a-z so no need worry bc they will not leave u hanging. answer many questions quite good..",
-                },
-              ];
+              {
+                itemTitle: "Encik Samsudin",
+                itemDescription:
+                  "Staf sangat membantu dan soalan saya semua dijawab dengan penuh kesabaran dan boleh nampak staf tau apa yang dia nak sampaikan.",
+              },
+              {
+                itemTitle: "Fatimah binti Said",
+                itemDescription: "Sgt efisien dr segi kelulusan. Sentiasa bagi update.",
+              },
+              {
+                itemTitle: "Mr. Wong",
+                itemDescription:
+                  "The process is very fast... and friendly staff.. they will guide from a-z so no need worry bc they will not leave u hanging. answer many questions quite good..",
+              },
+            ];
           const testimonials =
             testimonialSection?.items && testimonialSection.items.length > 0
               ? testimonialSection.items.map((tItem: any, idx: number) => ({
-                  ...tItem,
-                  itemTitle: tItem.itemTitle || defaultTestimonials[idx]?.itemTitle || "",
-                  itemDescription: tItem.itemDescription || defaultTestimonials[idx]?.itemDescription || "",
-                }))
+                ...tItem,
+                itemTitle: tItem.itemTitle || defaultTestimonials[idx]?.itemTitle || "",
+                itemDescription: tItem.itemDescription || defaultTestimonials[idx]?.itemDescription || "",
+              }))
               : defaultTestimonials;
 
           return (
@@ -599,21 +689,21 @@ export default function Home() {
               itemTitle: "Penyatuan Hutang",
               itemDescription: isEnglish ? t.home.readArticle : "Baca artikel",
               itemLink: "penyatuan-hutang-kad-kredit-2026",
-              fallbackImg: "/assets/images/blog/penyatuan-hutang-01.png",
+              fallbackImg: "/assets/images/blog/penyatuan-hutang-01.webp",
               alt: "Tabiat Buruk Pengurusan Kewangan",
             },
             {
               itemTitle: "Jenis-Jenis Pinjaman di Malaysia",
               itemDescription: isEnglish ? t.home.readArticle : "Baca artikel",
               itemLink: "kesan-opr-pinjaman-peribadi",
-              fallbackImg: "/assets/images/blog/pinjaman-my-01.png",
+              fallbackImg: "/assets/images/blog/pinjaman-my-01.webp",
               alt: "Kesan OPR Pinjaman Peribadi",
             },
             {
               itemTitle: "Kurangkan Beban Kewangan Anda dengan Penyatuan Hutang di Loanbuddy Credit",
               itemDescription: isEnglish ? t.home.readArticle : "Baca artikel",
               itemLink: "pinjaman-peribadi-ccris-ptptn-2026",
-              fallbackImg: "/assets/images/blog/beban-kewangan-01.png",
+              fallbackImg: "/assets/images/blog/beban-kewangan-01.webp",
               alt: "CCRIS Sangkut PTPTN",
             },
           ];
@@ -649,7 +739,7 @@ export default function Home() {
 
                 <div className="row align-items-stretch">
                   {blogItems.map((blog: any, idx: number) => {
-                    const fallbackImg = defaultBlogs[idx]?.fallbackImg || "/assets/images/blog/penyatuan-hutang-01.png";
+                    const fallbackImg = defaultBlogs[idx]?.fallbackImg || "/assets/images/blog/penyatuan-hutang-01.webp";
                     const link = blog.itemLink || defaultBlogs[idx]?.itemLink || "blog";
                     const altText = blog.itemTitle || defaultBlogs[idx]?.alt || "Blog thumbnail";
                     return (
@@ -719,20 +809,32 @@ export default function Home() {
                     >
                       {isEnglish
                         ? t.home.faq1Question
-                        : "Sekiranya saya membuat pinjaman RM3,000. Apakah gambaran jadual pembayaran balik?"}
+                        : "Apakah contoh jadual pembayaran balik bagi pinjaman RM3,000?"}
                     </div>
                     <div className={`faq-answer-collapse ${openFaq === 0 ? "open" : ""}`}>
                       <div className="accordion-body">
                         <div className="mb-0">
-                          {isEnglish ? t.home.faq1Example : "Contoh Wakil:"} <br />
+                          {isEnglish ? t.home.faq1Example : "Contoh Pengiraan Pinjaman:"} <br />
                           {isEnglish ? t.home.faq1Amount : "Amaun Pinjaman:"} <strong>RM3,000</strong> <br />
                           {isEnglish ? t.home.faq1Tenure : "Tempoh Pinjaman:"} <strong>{isEnglish ? t.home.faq1TenureVal : "12 bulan"}</strong> <br />
                           {isEnglish ? t.home.faq1Interest : "Kadar Faedah:"} <strong>{isEnglish ? t.home.faq1InterestVal : "18.0% setahun"}</strong> <br />
-                          {isEnglish ? t.home.faq1Fees : "Fi:"} <strong>{isEnglish ? t.home.faq1FeesVal : "Fi pesuruhjaya sumpah RM10 dan caj LHDN RM15"}</strong> <br />
-                          <br />
-                          <img src="/assets/images/Jadual.png" alt="Jadual Pembayaran Balik" loading="lazy" className="w-100" />
-                          <br />
-                          <br />
+                          {isEnglish ? t.home.faq1Fees : "Fi:"} <strong>{isEnglish ? t.home.faq1FeesVal : "Fi pesuruhjaya sumpah RM10 dan caj LHDN RM15"}</strong>
+                          <button type="button" onClick={() => setShowSchedule((v) => !v)} aria-expanded={showSchedule} className="btn d-flex align-items-center gap-2 text-white fw-semibold" style={{ width: "fit-content", marginTop: "24px", backgroundColor: "#0d4ed8", borderRadius: "50px", padding: "10px 22px", fontSize: "14px" }}>
+                            {isEnglish ? t.home.faq1ViewSchedule : "Lihat Contoh Jadual Pembayaran Balik"}
+                            <span style={{ display: "inline-block", transition: "transform 0.3s", transform: showSchedule ? "rotate(180deg)" : "none" }}>&#9662;</span>
+                          </button>
+                          <div style={{ display: "grid", gridTemplateRows: showSchedule ? "1fr" : "0fr", opacity: showSchedule ? 1 : 0, transition: "grid-template-rows 0.35s ease-in-out, opacity 0.3s ease-in-out", overflow: "hidden" }}>
+                            <div style={{ minHeight: 0 }}>
+                          <div className="mt-3 w-100">
+                          <img
+                            src={isEnglish ? "/assets/images/Jadual-eng.webp" : "/assets/images/Jadual.webp"}
+                            alt={isEnglish ? "Repayment Schedule" : "Jadual Pembayaran Balik"}
+                            loading="lazy"
+                            className="w-100"
+                          />
+                          </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -899,20 +1001,20 @@ export default function Home() {
                       <div className="accordion-body">
                         <div className="mb-0">
                           <strong>{isEnglish ? "Required Documents" : "Dokumen Diperlukan"}</strong>
-                          <ul>
-                            <li>{isEnglish ? "1. Copy of NRIC (front and back)" : "1. Salinan kad pengenalan (depan dan belakang)"}</li>
-                            <li>{isEnglish ? "2. Latest 3 months salary bank crediting statements (PDF format)" : "2. Penyata bank pengkreditan gaji 3 bulan terkini (format PDF)"}</li>
-                            <li>{isEnglish ? "3. Latest 3 months payslips (PDF format) and/or" : "3. Slip gaji 3 bulan terkini (format PDF) dan/atau"}</li>
-                            <li>{isEnglish ? "4. Latest 1 month utility bill (water, electricity, etc.)" : "4. Bil utiliti 1 bulan terkini (air, elektrik, dll.)"}</li>
+                          <ul className="numbered-list">
+                            <li>{isEnglish ? "Copy of NRIC (front and back)" : "Salinan kad pengenalan (depan dan belakang)"}</li>
+                            <li>{isEnglish ? "Latest 3 months salary bank crediting statements (PDF format)" : "Penyata bank pengkreditan gaji 3 bulan terkini (format PDF)"}</li>
+                            <li>{isEnglish ? "Latest 3 months payslips (PDF format) and/or" : "Slip gaji 3 bulan terkini (format PDF) dan/atau"}</li>
+                            <li>{isEnglish ? "Latest 1 month utility bill (water, electricity, etc.)" : "Bil utiliti 1 bulan terkini (air, elektrik, dll.)"}</li>
                           </ul>
                           <strong>{isEnglish ? "Online Personal Loan Eligibility" : "Kelayakan Pinjaman Peribadi Atas Talian"}</strong>
-                          <ul>
-                            <li>{isEnglish ? "1. Malaysian citizen" : "1. Warganegara Malaysia"}</li>
-                            <li>{isEnglish ? "2. Aged between 18 and 60 years old" : "2. Berumur antara 18 sehingga 60 tahun"}</li>
-                            <li>{isEnglish ? "3. Permanent employment (Private/Government/GLC) with min. 3 months employment" : "3. Ada pekerjaan tetap (sektor swasta/kerajaan/GLC) dengan sekurang-kurangnya 3 bulan bekerja (dengan slip gaji dan gaji dikreditkan ke dalam akaun bank)"}</li>
-                            <li>{isEnglish ? "4. Minimum gross monthly salary of RM1,700" : "4. Pendapatan bulanan kasar minimum RM1,700"}</li>
-                            <li>{isEnglish ? "5. Not bankrupt and capable of repaying the loan" : "5. Tidak muflis dan mampu membayar balik pinjaman"}</li>
-                            <li>{isEnglish ? "6. Not a Politically Exposed Person (PEP)" : "6. Bukan individu berstatus Orang Terdedah Politik (PEP)"}</li>
+                          <ul className="numbered-list">
+                            <li>{isEnglish ? "Malaysian citizen" : "Warganegara Malaysia"}</li>
+                            <li>{isEnglish ? "Aged between 18 and 60 years old" : "Berumur antara 18 sehingga 60 tahun"}</li>
+                            <li>{isEnglish ? "Permanent employment (Private/Government/GLC) with min. 3 months employment" : "Ada pekerjaan tetap (sektor swasta/kerajaan/GLC) dengan sekurang-kurangnya 3 bulan bekerja (dengan slip gaji dan gaji dikreditkan ke dalam akaun bank)"}</li>
+                            <li>{isEnglish ? "Minimum gross monthly salary of RM1,700" : "Pendapatan bulanan kasar minimum RM1,700"}</li>
+                            <li>{isEnglish ? "Not bankrupt and capable of repaying the loan" : "Tidak muflis dan mampu membayar balik pinjaman"}</li>
+                            <li>{isEnglish ? "Not a Politically Exposed Person (PEP)" : "Bukan individu berstatus Orang Terdedah Politik (PEP)"}</li>
                           </ul>
                         </div>
                       </div>
