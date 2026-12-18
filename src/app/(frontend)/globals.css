@@ -210,6 +210,20 @@ textarea {
   }
 }
 
+/* Fade-and-rise entrance for a mascot that also uses mascotFloat. It moves the separate `translate`
+   property, not `transform`, so the two animations can run together without overriding each other. */
+@keyframes mascotEnter {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 @keyframes mascotStarFlyIn {
   0% {
     opacity: 0;
@@ -1816,6 +1830,10 @@ textarea {
   color: #ff3333 !important;
   /* Bright red color for active language (BM) */
   font-weight: 700 !important;
+  /* White outline so the red reads on the blue bar. The stroke is painted behind the fill, so half of
+     its 3px width shows: an even 1.5px rim around each letter without thinning the letters. */
+  -webkit-text-stroke: 3px #ffffff;
+  paint-order: stroke fill;
 }
 
 .site_header .header_lang_switcher .lang_divider {
@@ -2404,6 +2422,208 @@ textarea {
   transition: left 0.75s ease-in-out;
 }
 
+/* RinggitPlus WhatsApp button: a raised, glossy red pill.
+   - The body is a red gradient, with a darker red edge underneath (the first box-shadow) so it looks
+     like a key standing up off the card, plus a soft drop shadow.
+   - ::before is a glass shine across the top half, painted under the text (isolation + z-index -1).
+   - Hover lifts it 2px (the edge grows by the same 2px, so its bottom stays put) and gives it a quick
+     squash-and-settle pop. The pop uses the separate `scale` property, so it adds to the lift.
+   - Pressing pushes it down onto the card. */
+.rp-cta-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 55px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff4d4d 0%, #f20505 55%, #cf0404 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(90, 0, 0, 0.35);
+  box-shadow: 0 4px 0 #a30303, 0 8px 16px rgba(120, 0, 0, 0.25);
+  cursor: pointer;
+  transition: translate 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-cta-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  left: 7%;
+  right: 7%;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none;
+}
+
+.rp-cta-btn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #a30303, 0 12px 20px rgba(120, 0, 0, 0.28);
+  animation: rp-cta-pop 0.55s ease-out;
+}
+
+.rp-cta-btn:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 #a30303, 0 3px 8px rgba(120, 0, 0, 0.25);
+  transition-duration: 0.08s;
+}
+
+.rp-cta-btn:focus-visible {
+  outline: 3px solid rgba(242, 5, 5, 0.4);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-cta-btn:hover {
+    animation: none;
+  }
+}
+
+@keyframes rp-cta-pop {
+  0% {
+    scale: 1 1;
+  }
+
+  25% {
+    scale: 1.03 0.9;
+  }
+
+  50% {
+    scale: 0.985 1.06;
+  }
+
+  75% {
+    scale: 1.01 0.98;
+  }
+
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* Narrow phones: less side padding and slightly smaller text on the RinggitPlus WhatsApp buttons, so
+   "Hantar permohonan di WhatsApp" fits on one line down to 360px wide (see whatsappButtonStyle in
+   RinggitPlusLanding.tsx). On anything narrower it wraps onto two lines. */
+@media (max-width: 400px) {
+  .rp-cta-btn {
+    --rp-cta-px: 16px;
+    --rp-cta-fs: 16px;
+  }
+}
+
+@media (max-width: 370px) {
+  .rp-cta-btn {
+    --rp-cta-fs: 15px;
+  }
+}
+
+/* The RinggitPlus banner spaces its own content, so it drops the site's 24px banner padding below 992px
+   (which is !important): the photo behind the text then fills the banner edge to edge. Below 992px the
+   photo covers the whole banner, so its background is only a deep blue for while the photo loads; from
+   992px, either side of the photo, it is the light hexagon pattern behind the /mohon-pinjaman-online
+   banner's title. That image is only 10% opaque, so it sits on the site's page grey (#f8f8f8) as it does
+   there, and it is scaled to cover the taller banner rather than tiled, so no seam shows. */
+section.page_banner.rp-banner {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  background: #021e64;
+}
+
+@media (min-width: 992px) {
+  section.page_banner.rp-banner {
+    background: #f8f8f8 url("/assets/images/banner/home-mohon/white-3d-bg.webp") center / cover no-repeat;
+  }
+}
+
+/* The RinggitPlus landing header: from 992px the site floats the header bar 8vw in from each side, which
+   on a wide screen stretches a bar holding only the logo and the language switch far wider than the page.
+   Here it is no wider than the page's content (1200px, the width of its .container), centred, and keeps
+   the 8vw gaps on smaller screens. The banner's photo and headline line up with it using the same inset
+   (a percentage of the width of whatever it is used in: the screen for the header, the full-width banner
+   for the photo and the headline). Inside, the logo and the language switch sit --rp-header-pad in from
+   the bar's ends rather than the site's 30px (which is !important), and the headline lines up with the
+   logo using it too. */
+:root {
+  --rp-header-inset: max(8vw, calc((100% - 1200px) / 2));
+  --rp-header-pad: 50px;
+}
+
+@media (min-width: 992px) {
+  header.site_header.rp-landing-header {
+    left: var(--rp-header-inset);
+    right: var(--rp-header-inset);
+  }
+
+  header.site_header.rp-landing-header .container {
+    padding-left: var(--rp-header-pad) !important;
+    padding-right: var(--rp-header-pad) !important;
+  }
+}
+
+/* RinggitPlus banner photo, under a blue shade.
+   - Below 992px: it fills the banner behind the centred text, under an even shade.
+   - From 992px: it hangs from the floating header, exactly as wide as it, so the two read as one column:
+     its top is the header's bottom edge, 145px down a banner that is pulled 150px up behind the header, so
+     the woman's face is never under the header. There is no shade: its left side fades out to show the
+     banner's light pattern, clear by the time the headline ends (at most 38% across), so the headline
+     can sit there in blue; that fade blurs as it goes, and so does the photo's last 10% on the right, past
+     the woman, as it fades out into the pattern. */
+.rp-banner-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.rp-banner-photo img {
+  object-position: 65% 0%;
+}
+
+.rp-banner-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 36, 120, 0.82) 0%, rgba(4, 75, 217, 0.6) 100%);
+}
+
+@media (min-width: 992px) {
+  .rp-banner-photo {
+    top: calc(var(--rp-banner-pull, 0px) * -1 - 5px);
+    left: var(--rp-header-inset);
+    right: var(--rp-header-inset);
+    -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 64%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 38%, #000 64%, #000 92%, transparent 100%);
+  }
+
+  .rp-banner-photo img {
+    object-position: 75% 8%;
+  }
+
+  /* the blur over the left fade: full where the photo is faint, clearing at 58%, just before her phone.
+     z-index lifts it over the image, which comes after it. */
+  .rp-banner-photo::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 34%;
+    width: 24%;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 50%, transparent 100%);
+  }
+
+  /* the blur over the right edge, building up from nothing so it has no edge of its own */
+  .rp-banner-photo::after {
+    inset: 0 0 0 auto;
+    width: 10%;
+    background: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 50%);
+  }
+}
+
 /* Branch Facebook / Instagram links (Hubungi Kami) */
 .branch-social-link {
   color: #666 !important;
@@ -2830,4 +3050,83 @@ body {
   .site_footer .footer_columns > :first-child {
     grid-column: 1 / -1;
   }
+}
+
+/* Blog article text keeps the font set in the Google Doc / Word file. The
+   long :not() chain is only there to outrank the site-wide font rule above. */
+.page_wrapper .article-rich-text .doc-font:not(i):not(.zmdi):not([class*="fa-"]):not([class*="zmdi-"]),
+.page_wrapper .article-rich-text .doc-font *:not(i):not(.zmdi):not([class*="fa-"]):not([class*="zmdi-"]) {
+  font-family: var(--doc-font) !important;
+}
+
+/* Rounded corners on blog article images (featured image + images in the body) */
+.blog_details_content .item_image img,
+.blog_details_content .article-body img {
+  border-radius: 16px !important;
+}
+
+/* Tables inside blog articles (e.g. from a Google Doc / Word file) */
+.article-rich-text .article-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.article-rich-text .article-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.article-rich-text .article-table th,
+.article-rich-text .article-table td {
+  border: 1px solid #d8dde6;
+  padding: 10px 12px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.article-rich-text .article-table th,
+.article-rich-text .article-table tr:first-child td {
+  background: #eef3fb;
+  color: #1a3fac;
+  font-weight: 700;
+}
+
+/* Cells styled in the Google Doc / Word file: no site header look; the fill,
+   border and text colours come inline from the file. */
+.article-rich-text .article-table tr > .doc-cell.doc-cell {
+  color: inherit;
+  font-weight: 400;
+}
+
+.article-rich-text .article-table p {
+  margin: 0 !important; /* paragraphs carry Bootstrap's .mb-3 (!important) */
+}
+
+.article-rich-text .article-table p + p {
+  margin-top: 6px;
+}
+
+/*
+ * Numbered list whose wrapped lines line up with the text, not under the
+ * number ("1." sits in its own column). Use on <ol>/<ul> instead of typing
+ * "1. " into the item text.
+ */
+.numbered-list {
+  list-style: none !important;
+  counter-reset: numbered-list;
+}
+
+.numbered-list > li {
+  counter-increment: numbered-list;
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  list-style: none !important;
+  padding-left: 0;
+}
+
+.numbered-list > li::before {
+  content: counter(numbered-list) ".";
 }

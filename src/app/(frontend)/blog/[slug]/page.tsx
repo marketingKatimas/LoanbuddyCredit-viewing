@@ -22,15 +22,26 @@ export default function DynamicBlogPostPage({ params }: BlogPostPageProps) {
   const [post, setPost] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
+  // Set when a logged-in admin opens /blog/<slug>?preview=1: "draft" = this
+  // version is not on the website yet, "published" = it is the live version.
+  const [previewStatus, setPreviewStatus] = useState<"draft" | "published" | null>(null);
+
   useEffect(() => {
     if (!slug) return;
 
-    fetch(`/api/blog-posts?slug=${slug}&locale=${language}`, { cache: "no-store" })
+    // The API only honours preview=1 for logged-in admins; everyone else gets the live article.
+    const wantsPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+
+    fetch(`/api/articles?slug=${slug}&locale=${language}${wantsPreview ? "&preview=1" : ""}`, {
+      cache: "no-store",
+      credentials: "same-origin",
+    })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.doc) {
           setPost(data.doc);
         }
+        setPreviewStatus(data?.preview && data.doc ? (data.doc._status === "published" ? "published" : "draft") : null);
       })
       .catch((err) => {
         console.error("Error loading blog post:", err);
@@ -42,7 +53,7 @@ export default function DynamicBlogPostPage({ params }: BlogPostPageProps) {
 
   const defaultImageMap: Record<string, string> = {
     "penyatuan-hutang-kad-kredit-2026": "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif",
-    "kesan-opr-pinjaman-peribadi": "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.png",
+    "kesan-opr-pinjaman-peribadi": "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.webp",
     "pinjaman-peribadi-ccris-ptptn-2026": "/assets/images/blog/ccris-sangkut-ptptn-ini-cara-dapat-pinjaman-2026.avif",
     "beza-pinjaman-konvensional-islamik-2026": "/assets/images/blog/konvensional-vs-islamik-beza-pinjaman-peribadi-2026.avif",
   };
@@ -153,6 +164,32 @@ export default function DynamicBlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="page_wrapper">
+      {/* Admin preview notice (only with ?preview=1 while logged in to the admin) */}
+      {previewStatus && (
+        <div
+          role="status"
+          style={{
+            position: "fixed",
+            left: 16,
+            bottom: 16,
+            zIndex: 9999,
+            maxWidth: "calc(100vw - 32px)",
+            padding: "10px 16px",
+            borderRadius: 8,
+            background: previewStatus === "draft" ? "#b45309" : "#1f2937",
+            color: "#fff",
+            fontSize: 14,
+            lineHeight: 1.4,
+            boxShadow: "0 4px 16px rgba(0,0,0,.25)",
+          }}
+        >
+          <strong>Preview</strong>
+          {previewStatus === "draft"
+            ? " — this version is not on the website yet. Publish it in the admin to make it live."
+            : " — this is the version on the website now."}
+        </div>
+      )}
+
       {/* Back To Top */}
       <div className="backtotop">
         <a href="#" className="scroll">

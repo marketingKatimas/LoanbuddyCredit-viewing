@@ -392,6 +392,7 @@ export const en = {
     showingSuffix: "articles",
     readArticle: "Read Article",
     latestTag: "Latest Article!",
+    newBadge: "New",
     emptyTitle: "No articles found",
     emptyDesc: "No articles matched your search query",
     viewAll: "View All Articles",

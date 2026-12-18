@@ -792,7 +792,7 @@
 
 /* Background image inside "Kenapa Ramai Memilih Loanbuddy Credit?" section */
 .intro_video_section {
-    background-image: url('../images/geometric-hexagonal.png') !important;
+    background-image: url('../images/geometric-hexagonal.webp') !important;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

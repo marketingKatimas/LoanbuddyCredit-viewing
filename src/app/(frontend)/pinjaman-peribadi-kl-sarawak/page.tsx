@@ -553,7 +553,7 @@ export default function PinjamanPeribadiPage() {
           {/* Mascot wrapped in a div to preserve positioning while animating */}
           <div className="absolute left-0 -translate-y-[55%] lg:-translate-y-[45%] -translate-x-[45%] w-[250px] md:w-[220px] lg:w-[700px] z-0 pointer-events-none">
             <img
-              src="/assets/images/Loanbuddy-Ladybug-Mirror.png"
+              src="/assets/images/Loanbuddy-Ladybug-Mirror.webp"
               alt="Loanbuddy Mascot"
               className="w-full h-full object-contain"
               style={{ animation: "mascotFloat 5s ease-in-out infinite" }}
@@ -786,7 +786,7 @@ export default function PinjamanPeribadiPage() {
                             <div style={{ display: "grid", gridTemplateRows: showSchedule ? "1fr" : "0fr", opacity: showSchedule ? 1 : 0, transition: "grid-template-rows 0.35s ease-in-out, opacity 0.3s ease-in-out", overflow: "hidden" }}>
                               <div style={{ minHeight: 0 }}>
                             <div className="mt-3 w-100">
-                            <img src={isEnglish ? "/assets/images/Jadual-umum-eng.png" : "/assets/images/Jadual-umum.png"} loading="lazy" className="w-100" alt="Jadual Pembayaran Balik" />
+                            <img src={isEnglish ? "/assets/images/Jadual-umum-eng.webp" : "/assets/images/Jadual-umum.webp"} loading="lazy" className="w-100" alt="Jadual Pembayaran Balik" />
                             </div>
                               </div>
                             </div>

@@ -42,3 +42,5 @@ next-env.d.ts
 PRODUCTION_GUIDE.md
 /static_archive
 
+# documents uploaded through the local /api/upload (MyKad, payslips)
+/uploads

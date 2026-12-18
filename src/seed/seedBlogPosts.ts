@@ -478,17 +478,30 @@ export async function seedBlogPosts(payload: Payload) {
     })
 
     const existingPostsMap = new Map(existingPosts.docs.map((p: any) => [p.slug, p]))
+    // Default articles are only created on a brand-new, empty blog. Otherwise
+    // a deleted article (e.g. one moved to Google Drive) would come back.
+    const blogIsEmpty = existingPosts.totalDocs === 0
 
     for (let i = 0; i < defaultBlogPostsMs.length; i++) {
       const postMs = defaultBlogPostsMs[i]
       const postEn = defaultBlogPostsEn[i]
       const existing = existingPostsMap.get(postMs.slug)
 
+      if (existing && (existing.source === 'drive' || existing.driveFileId)) {
+        // Managed in Google Drive (or detached from it): never overwrite.
+        continue
+      }
+
+      if (!existing && !blogIsEmpty) {
+        continue
+      }
+
       if (!existing) {
         // Create entry in MS
         const created = await payload.create({
           collection: 'blog-posts',
-          data: postMs as any,
+          // Without this, a new post would be saved as a draft (hidden).
+          data: { ...postMs, _status: 'published' } as any,
           locale: 'ms',
         })
 

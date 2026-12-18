@@ -280,7 +280,7 @@ export default function PinjamanPeribadiPage() {
           <div className="w-full px-[15px] lg:!px-[8vw] !px-0 lg:!h-[100%]">
             <div
               className="relative w-full overflow-hidden bg-cover bg-center bg-no-repeat !min-h-[500px] lg:!min-h-[700px] lg:h-full flex items-center justify-start"
-              style={{ backgroundImage: `url('/assets/images/fimage-tambah-nilai.png')` }}
+              style={{ backgroundImage: `url('/assets/images/fimage-tambah-nilai.webp')` }}
             >
 
               {/* Seamless Frosted Gradient Layer */}
@@ -536,7 +536,7 @@ export default function PinjamanPeribadiPage() {
           {/* Mascot wrapped in a div to preserve positioning while animating */}
           <div className="absolute left-0 -translate-y-[35%] -translate-x-[45%] w-[250px] md:w-[200px] lg:w-[600px] z-0 pointer-events-none">
             <img
-              src="/assets/images/Loanbuddy-Ladybug-Mirror.png"
+              src="/assets/images/Loanbuddy-Ladybug-Mirror.webp"
               alt="Loanbuddy Mascot"
               className="w-full h-full object-contain"
               style={{ animation: "mascotFloat 5s ease-in-out infinite" }}
@@ -600,11 +600,11 @@ export default function PinjamanPeribadiPage() {
                   <h3 className="text-[22px] font-bold text-blue mb-3">{isEnglish ? t.pinjamanPeribadiPage.eligibilityTitle : "Kelayakan"}</h3>
                   <ul className="list-disc pl-5 text-[#424143] space-y-2 text-[15px] lg:text-[16px]">
                     <li>{isEnglish ? t.pinjamanPeribadiPage.e1 : "Individu berumur 18 tahun sehingga 60 tahun"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e2 : "Pendapatan Bulanan minimum RM1,700"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e3 : "Pekerja Swasta dan kerajaan"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e2 : "Pendapatan bulanan minimum RM1,700"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e3 : "Pekerja swasta dan kerajaan"}</li>
                     <li>{isEnglish ? t.pinjamanPeribadiPage.e4 : "Warganegara Malaysia"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e5 : "Tidak Muflis"}</li>
-                    <li>{isEnglish ? t.pinjamanPeribadiPage.e6 : "Tidak Terlibat dengan Politik"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e5 : "Tidak muflis"}</li>
+                    <li>{isEnglish ? t.pinjamanPeribadiPage.e6 : "Tidak terlibat dengan politik"}</li>
                   </ul>
                 </div>
 
@@ -1016,7 +1016,7 @@ export default function PinjamanPeribadiPage() {
                           <div style={{ display: "grid", gridTemplateRows: showSchedule ? "1fr" : "0fr", opacity: showSchedule ? 1 : 0, transition: "grid-template-rows 0.35s ease-in-out, opacity 0.3s ease-in-out", overflow: "hidden" }}>
                             <div style={{ minHeight: 0 }}>
                           <div className="mt-3 w-100">
-                          <img src={isEnglish ? "/assets/images/Jadual-umum-eng.png" : "/assets/images/Jadual-umum.png"} loading="lazy" className="w-100" alt={isEnglish ? "Repayment Schedule" : "Jadual Pembayaran Balik"} />
+                          <img src={isEnglish ? "/assets/images/Jadual-umum-eng.webp" : "/assets/images/Jadual-umum.webp"} loading="lazy" className="w-100" alt={isEnglish ? "Repayment Schedule" : "Jadual Pembayaran Balik"} />
                           </div>
                             </div>
                           </div>

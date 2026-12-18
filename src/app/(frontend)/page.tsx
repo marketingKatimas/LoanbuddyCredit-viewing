@@ -116,7 +116,7 @@ export default function Home() {
       subheading: pageData?.hero?.subheading || t.home.heroSubheading,
       primaryCtaText: pageData?.hero?.primaryCtaText || t.home.heroCta,
       primaryCtaLink: pageData?.hero?.primaryCtaLink || "mohon-pinjaman-online",
-      bannerImage: pageData?.hero?.heroImage || "/assets/images/banner-1.png",
+      bannerImage: pageData?.hero?.heroImage || "/assets/images/banner-1.webp",
     },
     {
       heading: t.home.banner2Heading || "Loanbuddy Credit di Hujung Jari Anda",
@@ -125,7 +125,7 @@ export default function Home() {
         "Permohonan pinjaman peribadi kini lebih pantas dan mudah. Muat turun aplikasi kami sekarang untuk memohon pada bila-bila masa, di mana jua.",
       primaryCtaText: t.home.banner2Cta || "Ketahui Lebih Lanjut",
       primaryCtaLink: t.home.banner2Link || "loan-compare",
-      bannerImage: "/assets/images/App-banners-No-Copy.png",
+      bannerImage: "/assets/images/App-banners-No-Copy.webp",
     },
   ];
 
@@ -165,8 +165,8 @@ export default function Home() {
         bannerImage:
           b.bannerImage ||
           (idx === 0
-            ? pageData?.hero?.heroImage || "/assets/images/banner-1.png"
-            : "/assets/images/App-banners-No-Copy.png"),
+            ? pageData?.hero?.heroImage || "/assets/images/banner-1.webp"
+            : "/assets/images/App-banners-No-Copy.webp"),
       }))
       : defaultBanners;
 
@@ -238,7 +238,7 @@ export default function Home() {
             >
               {bannerList.map((banner: any, index: number) => {
                 const fallbackImg =
-                  index === 0 ? "/assets/images/banner-1.png" : "/assets/images/App-banners-No-Copy.png";
+                  index === 0 ? "/assets/images/banner-1.webp" : "/assets/images/App-banners-No-Copy.webp";
                 const bgImage = getMediaUrl(banner.bannerImage, fallbackImg);
                 const hasText = Boolean(
                   banner.heading || banner.subheading || banner.primaryCtaText
@@ -355,7 +355,7 @@ export default function Home() {
 
         {/* Mascot Divider */}
         <div className="mascot-divider">
-          <img src="/assets/images/ladybird-1.png" alt="Loanbuddy Mascot" />
+          <img src="/assets/images/ladybird-1.webp" alt="Loanbuddy Mascot" />
         </div>
 
         {/* Services Section */}
@@ -365,13 +365,13 @@ export default function Home() {
             {
               itemTitle: t.home.service1Title,
               itemDescription: t.home.service1Desc,
-              image: "/assets/images/fimage2.png",
+              image: "/assets/images/fimage2.webp",
               itemLink: "pinjaman-peribadi-kl-sarawak",
             },
             {
               itemTitle: t.home.service2Title,
               itemDescription: t.home.service2Desc,
-              image: "/assets/images/fimage1.png",
+              image: "/assets/images/fimage1.webp",
               itemLink: "pinjaman-koperasi",
             },
           ];
@@ -390,7 +390,7 @@ export default function Home() {
 
               <div className="services-grid">
                 {serviceItems.map((item: any, idx: number) => {
-                  const fallbackImg = idx === 0 ? "/assets/images/fimage2.png" : "/assets/images/fimage1.png";
+                  const fallbackImg = idx === 0 ? "/assets/images/fimage2.webp" : "/assets/images/fimage1.webp";
                   const fallbackLink = idx === 0 ? "pinjaman-peribadi-kl-sarawak" : "pinjaman-koperasi";
                   const itemHref = item.itemLink || item.link || fallbackLink;
                   const imageUrl = getMediaUrl(item.itemImage, fallbackImg);
@@ -689,21 +689,21 @@ export default function Home() {
               itemTitle: "Penyatuan Hutang",
               itemDescription: isEnglish ? t.home.readArticle : "Baca artikel",
               itemLink: "penyatuan-hutang-kad-kredit-2026",
-              fallbackImg: "/assets/images/blog/penyatuan-hutang-01.png",
+              fallbackImg: "/assets/images/blog/penyatuan-hutang-01.webp",
               alt: "Tabiat Buruk Pengurusan Kewangan",
             },
             {
               itemTitle: "Jenis-Jenis Pinjaman di Malaysia",
               itemDescription: isEnglish ? t.home.readArticle : "Baca artikel",
               itemLink: "kesan-opr-pinjaman-peribadi",
-              fallbackImg: "/assets/images/blog/pinjaman-my-01.png",
+              fallbackImg: "/assets/images/blog/pinjaman-my-01.webp",
               alt: "Kesan OPR Pinjaman Peribadi",
             },
             {
               itemTitle: "Kurangkan Beban Kewangan Anda dengan Penyatuan Hutang di Loanbuddy Credit",
               itemDescription: isEnglish ? t.home.readArticle : "Baca artikel",
               itemLink: "pinjaman-peribadi-ccris-ptptn-2026",
-              fallbackImg: "/assets/images/blog/beban-kewangan-01.png",
+              fallbackImg: "/assets/images/blog/beban-kewangan-01.webp",
               alt: "CCRIS Sangkut PTPTN",
             },
           ];
@@ -739,7 +739,7 @@ export default function Home() {
 
                 <div className="row align-items-stretch">
                   {blogItems.map((blog: any, idx: number) => {
-                    const fallbackImg = defaultBlogs[idx]?.fallbackImg || "/assets/images/blog/penyatuan-hutang-01.png";
+                    const fallbackImg = defaultBlogs[idx]?.fallbackImg || "/assets/images/blog/penyatuan-hutang-01.webp";
                     const link = blog.itemLink || defaultBlogs[idx]?.itemLink || "blog";
                     const altText = blog.itemTitle || defaultBlogs[idx]?.alt || "Blog thumbnail";
                     return (
@@ -827,7 +827,7 @@ export default function Home() {
                             <div style={{ minHeight: 0 }}>
                           <div className="mt-3 w-100">
                           <img
-                            src={isEnglish ? "/assets/images/Jadual-eng.png" : "/assets/images/Jadual.png"}
+                            src={isEnglish ? "/assets/images/Jadual-eng.webp" : "/assets/images/Jadual.webp"}
                             alt={isEnglish ? "Repayment Schedule" : "Jadual Pembayaran Balik"}
                             loading="lazy"
                             className="w-100"
@@ -1001,20 +1001,20 @@ export default function Home() {
                       <div className="accordion-body">
                         <div className="mb-0">
                           <strong>{isEnglish ? "Required Documents" : "Dokumen Diperlukan"}</strong>
-                          <ul>
-                            <li>{isEnglish ? "1. Copy of NRIC (front and back)" : "1. Salinan kad pengenalan (depan dan belakang)"}</li>
-                            <li>{isEnglish ? "2. Latest 3 months salary bank crediting statements (PDF format)" : "2. Penyata bank pengkreditan gaji 3 bulan terkini (format PDF)"}</li>
-                            <li>{isEnglish ? "3. Latest 3 months payslips (PDF format) and/or" : "3. Slip gaji 3 bulan terkini (format PDF) dan/atau"}</li>
-                            <li>{isEnglish ? "4. Latest 1 month utility bill (water, electricity, etc.)" : "4. Bil utiliti 1 bulan terkini (air, elektrik, dll.)"}</li>
+                          <ul className="numbered-list">
+                            <li>{isEnglish ? "Copy of NRIC (front and back)" : "Salinan kad pengenalan (depan dan belakang)"}</li>
+                            <li>{isEnglish ? "Latest 3 months salary bank crediting statements (PDF format)" : "Penyata bank pengkreditan gaji 3 bulan terkini (format PDF)"}</li>
+                            <li>{isEnglish ? "Latest 3 months payslips (PDF format) and/or" : "Slip gaji 3 bulan terkini (format PDF) dan/atau"}</li>
+                            <li>{isEnglish ? "Latest 1 month utility bill (water, electricity, etc.)" : "Bil utiliti 1 bulan terkini (air, elektrik, dll.)"}</li>
                           </ul>
                           <strong>{isEnglish ? "Online Personal Loan Eligibility" : "Kelayakan Pinjaman Peribadi Atas Talian"}</strong>
-                          <ul>
-                            <li>{isEnglish ? "1. Malaysian citizen" : "1. Warganegara Malaysia"}</li>
-                            <li>{isEnglish ? "2. Aged between 18 and 60 years old" : "2. Berumur antara 18 sehingga 60 tahun"}</li>
-                            <li>{isEnglish ? "3. Permanent employment (Private/Government/GLC) with min. 3 months employment" : "3. Ada pekerjaan tetap (sektor swasta/kerajaan/GLC) dengan sekurang-kurangnya 3 bulan bekerja (dengan slip gaji dan gaji dikreditkan ke dalam akaun bank)"}</li>
-                            <li>{isEnglish ? "4. Minimum gross monthly salary of RM1,700" : "4. Pendapatan bulanan kasar minimum RM1,700"}</li>
-                            <li>{isEnglish ? "5. Not bankrupt and capable of repaying the loan" : "5. Tidak muflis dan mampu membayar balik pinjaman"}</li>
-                            <li>{isEnglish ? "6. Not a Politically Exposed Person (PEP)" : "6. Bukan individu berstatus Orang Terdedah Politik (PEP)"}</li>
+                          <ul className="numbered-list">
+                            <li>{isEnglish ? "Malaysian citizen" : "Warganegara Malaysia"}</li>
+                            <li>{isEnglish ? "Aged between 18 and 60 years old" : "Berumur antara 18 sehingga 60 tahun"}</li>
+                            <li>{isEnglish ? "Permanent employment (Private/Government/GLC) with min. 3 months employment" : "Ada pekerjaan tetap (sektor swasta/kerajaan/GLC) dengan sekurang-kurangnya 3 bulan bekerja (dengan slip gaji dan gaji dikreditkan ke dalam akaun bank)"}</li>
+                            <li>{isEnglish ? "Minimum gross monthly salary of RM1,700" : "Pendapatan bulanan kasar minimum RM1,700"}</li>
+                            <li>{isEnglish ? "Not bankrupt and capable of repaying the loan" : "Tidak muflis dan mampu membayar balik pinjaman"}</li>
+                            <li>{isEnglish ? "Not a Politically Exposed Person (PEP)" : "Bukan individu berstatus Orang Terdedah Politik (PEP)"}</li>
                           </ul>
                         </div>
                       </div>

@@ -164,7 +164,7 @@ export default function TentangKamiPage() {
             <div className="row z-index-3 row-home-custom items-end align-items-end">
               <div className="col col-lg-5 p-none d-flex align-items-end justify-content-center self-end">
                 <img
-                  src={getMediaUrl(pageData?.hero?.heroImage, "/assets/images/about-us-page-new.png")}
+                  src={getMediaUrl(pageData?.hero?.heroImage, "/assets/images/about-us-page-new.webp")}
                   loading="lazy"
                   className="about-us-img-1 !transform-none !mb-0 block align-bottom !rounded-t-[5px] !rounded-b-none"
                   style={{
@@ -231,8 +231,8 @@ export default function TentangKamiPage() {
                 src={getMediaUrl(
                   pageData?.sections?.[1]?.sectionImage,
                   isEnglish
-                    ? "/assets/images/about/about-us-eng.png"
-                    : "/assets/images/about/about-us-bm.png"
+                    ? "/assets/images/about/about-us-eng.webp"
+                    : "/assets/images/about/about-us-bm.webp"
                 )}
                 className="d-none d-md-block"
                 alt="Kelebihan Grid"
@@ -310,7 +310,7 @@ export default function TentangKamiPage() {
               <div className="row align-items-center">
                 <div className="col col-lg-5">
                   <img
-                    src="/assets/images/rakan-setia.png"
+                    src="/assets/images/rakan-setia.webp"
                     loading="lazy"
                     className="w-100"
                     alt="Rakan Setia"

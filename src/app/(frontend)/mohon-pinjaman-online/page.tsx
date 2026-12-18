@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 import { PrivacyNoticeModal, TermsOfServiceModal } from "@/components/LegalModals";
+import { leadLinkTags } from "@/lib/utm";
+import { trackLead } from "@/lib/analytics";
 
 export default function MohonPinjamanOnlinePage() {
   const { t, isEnglish, language } = useLanguage();
@@ -265,8 +267,12 @@ export default function MohonPinjamanOnlinePage() {
       urlEncodedData.append("mohon-agree-1", "on");
       urlEncodedData.append("mohon-agree-2", "on");
       urlEncodedData.append("mohon-agree-3", "on");
-      urlEncodedData.append("pageUrl", typeof window !== "undefined" ? window.location.href : "");
+      // The page address carries the link tags this visit arrived with, even when the visitor landed on
+      // another page first, so LeadSync credits the lead to its campaign (see src/lib/utm.ts)
+      const { pageUrl, utm } = leadLinkTags();
+      urlEncodedData.append("pageUrl", pageUrl);
       urlEncodedData.append("deviceType", deviceType);
+      for (const [key, value] of Object.entries(utm)) urlEncodedData.append(key, value);
 
       /* =========================================================================
        * PRODUCTION REAL SERVER API (CURRENTLY DISCONNECTED FOR LOCAL TESTING)
@@ -309,6 +315,9 @@ export default function MohonPinjamanOnlinePage() {
         } else if (typeof window !== "undefined") {
           window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         }
+
+        // Count the lead in Google Analytics before leaving for the upload page
+        await trackLead("mohon-pinjaman-online", formData.branch);
 
         if (data.applicationId) {
           window.location.href = `/muat-naik-dokumen?uploadId=${data.applicationId}`;

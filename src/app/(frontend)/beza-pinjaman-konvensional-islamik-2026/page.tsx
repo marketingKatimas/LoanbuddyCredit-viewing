@@ -13,7 +13,7 @@ export default function BezaPinjamanKonvensionalIslamikPage() {
   const [post, setPost] = useState<any>(null);
 
   useEffect(() => {
-    fetch(`/api/blog-posts?slug=beza-pinjaman-konvensional-islamik-2026&locale=${language}`, { cache: "no-store" })
+    fetch(`/api/articles?slug=beza-pinjaman-konvensional-islamik-2026&locale=${language}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.doc) {

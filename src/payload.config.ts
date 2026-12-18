@@ -11,10 +11,12 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { BlogPosts } from './collections/BlogPosts'
 import { Footer } from './globals/Footer'
+import { DriveSyncLog } from './globals/DriveSyncLog'
 
 import { seedDefaultPages } from './seed/seedPages'
 import { seedBlogPosts } from './seed/seedBlogPosts'
 import { seedFooter } from './seed/seedFooter'
+import { migrateBlogPostStatus } from './lib/migrateBlogPostStatus'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -48,6 +50,7 @@ export default buildConfig({
   ],
   globals: [
     Footer,
+    DriveSyncLog,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -67,6 +70,11 @@ export default buildConfig({
     }),
   ],
   onInit: async (payload) => {
+    try {
+      await migrateBlogPostStatus(payload)
+    } catch (err) {
+      console.error('[Init] Error upgrading blog posts:', err)
+    }
     try {
       const existing = await payload.count({ collection: 'pages' })
       if (existing.totalDocs === 0) {

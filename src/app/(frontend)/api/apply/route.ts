@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { sendLeadToGoogleSheet } from "./googleSheet";
+import { toLeadRecord } from "./leadRecord";
 
 /**
  * LOCAL DEVELOPMENT API ROUTE
@@ -6,8 +8,11 @@ import { NextResponse } from "next/server";
  * 
  * Description:
  * Handles loan application form submissions locally during development.
- * Generates a mock applicationId, logs submitted application details to local console,
- * and attempts to save to local MongoDB if configured.
+ * Generates a mock applicationId, logs submitted application details to local console, and saves the
+ * lead in the "applies" collection of the local MongoDB in MONGODB_URI, in the same shape LeadSync saves
+ * it (see ./leadRecord.ts). Locally that is lpd-local, the local copy of LeadSync's database, set in
+ * .env.local. Only once the lead is saved is it copied to a Google Sheet, when GOOGLE_SHEET_WEBHOOK_URL
+ * is set (see ./googleSheet.ts), after the response, so the form doesn't wait on it.
  */
 
 export async function POST(request: Request) {
@@ -30,11 +35,13 @@ export async function POST(request: Request) {
       });
     }
 
-    const mockApplicationId = `LBC-LOCAL-${Date.now()}`;
+    // RinggitPlus leads get their own prefix, so they stand out from the /mohon-pinjaman-online ones
+    const mockApplicationId = `${data.source === "ringgitplus" ? "LBC-RP" : "LBC-LOCAL"}-${Date.now()}`;
 
     console.log("========================================");
     console.log("[LOCAL API /api/apply] Received Loan Application:");
     console.log("Application ID:", mockApplicationId);
+    if (data.source) console.log("Source:", data.source);
     console.log("Name:", data.name);
     console.log("Age:", data.age);
     console.log("Phone:", data.phone);
@@ -43,29 +50,36 @@ export async function POST(request: Request) {
     console.log("Amount:", data.amount);
     console.log("Branch:", data.branch);
     console.log("Salary (Gross):", data.salary);
-    console.log("Net Salary:", data.netSalary || data.leadsWhere);
+    console.log("Net Salary:", data.nettSalary || data.netSalary);
+    if (data.leadsWhere) console.log("How did you find us:", data.leadsWhere);
     console.log("Submitted At:", new Date().toISOString());
     console.log("========================================");
 
-    // Optional Local MongoDB insertion if MONGODB_URI or DATABASE_URI is configured
+    // Save the lead first, as LeadSync does; if it can't be saved, the form is told it failed
+    // and nothing goes to the Google Sheet
+    const lead = toLeadRecord(mockApplicationId, data, request);
     const mongoUri = process.env.MONGODB_URI || process.env.DATABASE_URI;
-    if (mongoUri) {
+    try {
+      if (!mongoUri) throw new Error("MONGODB_URI is not set");
+      const { MongoClient } = await import("mongodb");
+      const client = new MongoClient(mongoUri);
+      const db = client.db();
       try {
-        const { MongoClient } = await import("mongodb");
-        const client = new MongoClient(mongoUri);
         await client.connect();
-        const db = client.db();
-        await db.collection("applies").insertOne({
-          applicationId: mockApplicationId,
-          ...data,
-          createdAt: new Date(),
-        });
+        await db.collection("applies").insertOne({ ...lead });
+      } finally {
         await client.close();
-        console.log("[LOCAL API /api/apply] Saved application to local MongoDB successfully.");
-      } catch (dbErr) {
-        console.warn("[LOCAL API /api/apply] Could not save to local MongoDB (using console logging fallback):", dbErr);
       }
+      console.log("[LOCAL API /api/apply] Saved the lead in local MongoDB:", `${db.databaseName}.applies`);
+    } catch (dbErr) {
+      console.error("[LOCAL API /api/apply] Could not save the lead in local MongoDB, so it was not sent on:", dbErr);
+      return NextResponse.json(
+        { success: false, error: "Gagal menyimpan permohonan secara tempatan." },
+        { status: 500 }
+      );
     }
+
+    after(() => sendLeadToGoogleSheet(lead));
 
     return NextResponse.json({
       success: true,

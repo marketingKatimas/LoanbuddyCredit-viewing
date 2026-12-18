@@ -97,8 +97,8 @@ export default function AplikasiPage() {
 
   // 1. Dynamic Hero Banner Data
   const heroBannerImg = pageData?.hero?.heroImage
-    ? getMediaUrl(pageData.hero.heroImage, "/assets/images/App-banners-No-Copy.png")
-    : "/assets/images/App-banners-No-Copy.png";
+    ? getMediaUrl(pageData.hero.heroImage, "/assets/images/App-banners-No-Copy.webp")
+    : "/assets/images/App-banners-No-Copy.webp";
 
   const heroHeading = pageData?.hero?.heading;
   const heroDesc = pageData?.hero?.subheading || t.loanComparePage.heroDesc;

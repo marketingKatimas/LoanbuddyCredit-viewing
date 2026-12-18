@@ -1158,9 +1158,9 @@ export const defaultPagesDataEn: DefaultPageData[] = [
         sectionTitle: 'Why Choose Loanbuddy Credit?',
         items: [
           {
-            itemTitle: 'Competitive Interest Rates',
+            itemTitle: 'Credible',
             itemDescription:
-              'Affordable and transparent interest rates in compliance with KPKT regulations.',
+              'Transparent, professional and committed to optimal service - we are a licensed money lender under the Ministry of Housing and Local Government (KPKT).',
           },
           {
             itemTitle: 'Easy Application',
@@ -1168,9 +1168,9 @@ export const defaultPagesDataEn: DefaultPageData[] = [
               'Simple documents, easy process. Everything is designed to make the loan process stress-free.',
           },
           {
-            itemTitle: 'Fast 24-Hour Approval',
+            itemTitle: 'Fast Approval',
             itemDescription:
-              'Quick document review and approval process within 24 hours with same-day disbursement.',
+              'Loan application approval within 1-3 business days with same-day fund transfer after the application is approved.',
           },
         ],
       },

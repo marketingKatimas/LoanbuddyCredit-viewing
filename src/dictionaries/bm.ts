@@ -235,9 +235,9 @@ export const bm = {
       "Setelah pembayaran balik telah diproses, anda akan menerima panggilan, SMS atau WhatsApp pengesahan daripada Loanbuddy Credit.",
     faq4Question: "Bilakah tarikh pembayaran balik pertama saya?",
     faq4Step1:
-      "1. Jika kontrak ditandatangani sebelum atau pada 14 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan seterusnya.",
+      "Jika kontrak ditandatangani sebelum atau pada 14 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan seterusnya.",
     faq4Step2:
-      "2. Jika kontrak ditandatangani pada atau selepas 15 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan selepas bulan seterusnya.",
+      "Jika kontrak ditandatangani pada atau selepas 15 haribulan, tarikh pembayaran balik pertama anda ialah pada 1 haribulan selepas bulan seterusnya.",
     faq5Question: "Bagaimanakah cara saya membuat pembayaran balik kepada Loanbuddy Credit?",
     faq5Answer:
       "Pada masa ini, Loanbuddy Credit hanya menerima pembayaran balik melalui Direct Debit, pemindahan bank dalam talian dan JomPay. Loanbuddy Credit tidak menerima pembayaran balik secara tunai di mana-mana cawangan kami.",
@@ -394,6 +394,7 @@ export const bm = {
     showingSuffix: "artikel",
     readArticle: "Baca Artikel",
     latestTag: "Artikel Terbaru!",
+    newBadge: "Baru",
     emptyTitle: "Tiada artikel dijumpai",
     emptyDesc: "Tiada artikel yang sepadan dengan carian",
     viewAll: "Lihat Semua Artikel",

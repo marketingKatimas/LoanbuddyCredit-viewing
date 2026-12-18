@@ -6,46 +6,23 @@ import Header from "@/components/Header";
 import { getMediaUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
 
+/** Articles first published less than this many days ago get a "New" badge. */
+const NEW_BADGE_DAYS = 7;
+
+const isNewArticle = (firstPublishedAt?: string | null) => {
+  if (!firstPublishedAt) return false;
+  const age = Date.now() - Date.parse(firstPublishedAt);
+  return age >= 0 && age < NEW_BADGE_DAYS * 24 * 60 * 60 * 1000;
+};
+
 export default function BlogListingPage() {
   const { t, isEnglish, language } = useLanguage();
   const [pageData, setPageData] = useState<any>(null);
   const [posts, setPosts] = useState<any[]>([]);
+  // Nothing is shown until the real articles arrive: no built-in placeholder
+  // articles, so visitors never see an old article flash before the real list.
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [searchTerm, setSearchTerm] = useState("");
-
-  const defaultArticles = [
-    {
-      title: isEnglish ? t.blog.art1Title : "Penyatuan Hutang",
-      slug: "penyatuan-hutang-kad-kredit-2026",
-      image: "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif",
-      category: "kewangan",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-    {
-      title: isEnglish ? t.blog.art2Title : "Jenis-Jenis Pinjaman di Malaysia",
-      slug: "kesan-opr-pinjaman-peribadi",
-      image: "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.png",
-      category: "kewangan",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-    {
-      title: isEnglish
-        ? t.blog.art3Title
-        : "Kurangkan Beban Kewangan Anda dengan Penyatuan Hutang di Loanbuddy Credit",
-      slug: "pinjaman-peribadi-ccris-ptptn-2026",
-      image: "/assets/images/blog/ccris-sangkut-ptptn-ini-cara-dapat-pinjaman-2026.avif",
-      category: "kewangan",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-    {
-      title: isEnglish
-        ? t.blog.art4Title
-        : "Konvensional vs Islamik: Beza Pinjaman Peribadi Malaysia 2026",
-      slug: "beza-pinjaman-konvensional-islamik-2026",
-      image: "/assets/images/blog/konvensional-vs-islamik-beza-pinjaman-peribadi-2026.avif",
-      category: "umum",
-      tag: isEnglish ? t.blog.latestTag : "Artikel Terbaru!",
-    },
-  ];
 
   useEffect(() => {
     // Fetch Blog Page Header Settings
@@ -58,44 +35,32 @@ export default function BlogListingPage() {
       })
       .catch(() => { });
 
-    // Fetch All Published Blog Posts with active locale
-    fetch(`/api/blog-posts?locale=${language}`, { cache: "no-store" })
-      .then((res) => res.json())
+    // Fetch All Published Blog Posts with active locale. On a language switch
+    // the current list stays on screen until the new one arrives.
+    let cancelled = false;
+    fetch(`/api/articles?locale=${language}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((data) => {
-        if (data && Array.isArray(data.docs) && data.docs.length > 0) {
-          setPosts(data.docs);
-        }
+        if (cancelled) return;
+        setPosts(Array.isArray(data?.docs) ? data.docs : []);
+        setStatus("ready");
       })
-      .catch(() => { });
+      .catch(() => {
+        if (!cancelled) setStatus((prev) => (prev === "ready" ? prev : "error"));
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [language]);
 
-  const defaultImageMap: Record<string, string> = {
-    "penyatuan-hutang-kad-kredit-2026": "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif",
-    "kesan-opr-pinjaman-peribadi": "/assets/images/blog/opr-2.75-2026-macam-mana-installment-pinjaman-peribadi-berubah.png",
-    "pinjaman-peribadi-ccris-ptptn-2026": "/assets/images/blog/ccris-sangkut-ptptn-ini-cara-dapat-pinjaman-2026.avif",
-    "beza-pinjaman-konvensional-islamik-2026": "/assets/images/blog/konvensional-vs-islamik-beza-pinjaman-peribadi-2026.avif",
-  };
-
-  const articlesList =
-    posts.length > 0
-      ? posts.map((item: any) => {
-        const postSlug = item.slug || "blog";
-        const fallbackImg =
-          defaultImageMap[postSlug] ||
-          "/assets/images/blog/tersepit-hutang-kad-kredit-ini-strategi-penyatuan-hutang-bijak.avif";
-
-        return {
-          title: item.title || "",
-          slug: `/blog/${postSlug}`,
-          image: getMediaUrl(item.featuredImage, fallbackImg),
-          category: item.category || "kewangan",
-          tag: item.tag || (isEnglish ? t.blog.latestTag : "Artikel Terbaru!"),
-        };
-      })
-      : defaultArticles.map((art) => ({
-        ...art,
-        slug: `/blog/${art.slug}`,
-      }));
+  const articlesList = posts.map((item: any) => ({
+    title: item.title || "",
+    slug: `/blog/${item.slug || ""}`,
+    image: getMediaUrl(item.featuredImage),
+    category: item.category || "",
+    tag: item.tag || (isEnglish ? t.blog.latestTag : "Artikel Terbaru!"),
+    isNew: isNewArticle(item.firstPublishedAt),
+  }));
 
   const pageHeading =
     pageData?.hero?.heading || t.blog.pageHeading;
@@ -181,7 +146,34 @@ export default function BlogListingPage() {
 
             {/* Article Grid */}
             <div id="blogList">
-              {filteredArticles.length > 0 ? (
+              {status === "loading" ? (
+                <div className="blog-grid" aria-busy="true" aria-label={isEnglish ? "Loading articles" : "Memuatkan artikel"}>
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="blog-card blog-card-skeleton" aria-hidden="true">
+                      <div className="blog-card-img-wrap skeleton-block" />
+                      <div className="blog-card-body">
+                        <div className="skeleton-line" />
+                        <div className="skeleton-line skeleton-line-short" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : status === "error" ? (
+                <div className="blog-empty-state">
+                  <i className="fas fa-exclamation-circle"></i>
+                  <h4>{isEnglish ? "Articles could not be loaded" : "Artikel tidak dapat dimuatkan"}</h4>
+                  <p>{isEnglish ? "Please refresh the page to try again." : "Sila muat semula halaman untuk cuba lagi."}</p>
+                  <button type="button" className="btn-reset" onClick={() => window.location.reload()}>
+                    {isEnglish ? "Refresh" : "Muat Semula"}
+                  </button>
+                </div>
+              ) : articlesList.length === 0 ? (
+                <div className="blog-empty-state">
+                  <i className="far fa-newspaper"></i>
+                  <h4>{isEnglish ? "No articles yet" : "Belum ada artikel"}</h4>
+                  <p>{isEnglish ? "New articles will appear here soon." : "Artikel baharu akan dipaparkan di sini tidak lama lagi."}</p>
+                </div>
+              ) : filteredArticles.length > 0 ? (
                 <div id="Container" className="blog-grid">
                   {filteredArticles.map((article: any, idx: number) => (
                     <a
@@ -193,11 +185,16 @@ export default function BlogListingPage() {
                       <div className="blog-card">
                         {/* Image with overlaid badge */}
                         <div className="blog-card-img-wrap">
-                          <img
-                            src={article.image}
-                            alt={article.title}
-                            className="blog-card-img"
-                          />
+                          {article.image && (
+                            <img
+                              src={article.image}
+                              alt={article.title}
+                              className="blog-card-img"
+                            />
+                          )}
+                          {article.isNew && (
+                            <span className="blog-card-new-badge">{t.blog.newBadge}</span>
+                          )}
                         </div>
                         {/* Card body */}
                         <div className="blog-card-body">
@@ -291,6 +288,34 @@ export default function BlogListingPage() {
           width: 100%;
           aspect-ratio: 16 / 10;
           overflow: hidden;
+          background: #eef1f6; /* shown while a picture loads, or if it has none */
+          border-radius: 10px 10px 0 0;
+        }
+
+        /* Loading cards, shown until the real articles arrive */
+        .skeleton-block,
+        .skeleton-line {
+          background: linear-gradient(90deg, #eef1f6 25%, #f7f9fc 37%, #eef1f6 63%);
+          background-size: 400% 100%;
+          animation: blog-skeleton-shimmer 1.4s ease infinite;
+        }
+        .skeleton-line {
+          height: 14px;
+          border-radius: 4px;
+          margin-bottom: 10px;
+        }
+        .skeleton-line-short {
+          width: 60%;
+        }
+        @keyframes blog-skeleton-shimmer {
+          0% { background-position: 100% 50%; }
+          100% { background-position: 0 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .skeleton-block,
+          .skeleton-line {
+            animation: none;
+          }
         }
 
         .blog-card-img {
@@ -334,6 +359,23 @@ export default function BlogListingPage() {
           line-height: 1.3;
           white-space: normal;
           word-break: break-word;
+        }
+
+        .blog-card-new-badge {
+          position: absolute;
+          right: 10px;
+          bottom: 10px;
+          background: #044BD9; /* brand blue, same as .bg_blue / .text-blue */
+          color: #fff;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          line-height: 1;
+          padding: 6px 10px;
+          border-radius: 6px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+          pointer-events: none;
         }
 
         .blog-card-body {

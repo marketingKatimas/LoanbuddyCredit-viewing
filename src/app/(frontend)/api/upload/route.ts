@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { malaysiaTime } from "../apply/leadRecord";
 
 /**
  * LOCAL DEVELOPMENT API ROUTE
@@ -8,8 +9,9 @@ import path from "path";
  * 
  * Description:
  * Handles document upload submissions locally during development.
- * Saves uploaded files into local 'uploads' directory and stores upload details
- * in local MongoDB database (Studio 3T: leads-local).
+ * Saves uploaded files into local 'uploads' directory and stores the upload in the "applyuploads"
+ * collection of the local MongoDB in MONGODB_URI, in the same shape LeadSync's
+ * /applyform-step2-upload-lbc saves it. Locally that is lpd-local, set in .env.local.
  */
 
 export async function POST(request: Request) {
@@ -81,40 +83,34 @@ export async function POST(request: Request) {
       console.log("Supporting Document File: None");
     }
 
-    // Save upload metadata to local MongoDB (Studio 3T database)
-    const mongoUri = process.env.MONGODB_URI || process.env.DATABASE_URI || "mongodb://localhost:27017/leads-local";
-    if (mongoUri) {
+    // Save the upload as LeadSync does: one record in "applyuploads", with the lead's origin
+    const mongoUri = process.env.MONGODB_URI || process.env.DATABASE_URI;
+    if (mongoUri && (myKadMeta || supportingDocMeta)) {
       try {
         const { MongoClient } = await import("mongodb");
         const client = new MongoClient(mongoUri);
-        await client.connect();
         const db = client.db();
-
-        const uploadRecord = {
-          applicationId,
-          myKad: myKadMeta,
-          supportingDocument: supportingDocMeta,
-          pageUrl,
-          createdAt: new Date(),
-        };
-
-        // Insert into 'uploads' collection
-        await db.collection("uploads").insertOne(uploadRecord);
-
-        // Update corresponding application in 'applies' collection if exists
-        await db.collection("applies").updateOne(
-          { applicationId },
-          {
-            $set: {
-              ...(myKadMeta ? { myKad: myKadMeta } : {}),
-              ...(supportingDocMeta ? { supportingDocument: supportingDocMeta } : {}),
-              updatedAt: new Date(),
-            },
-          }
-        );
-
-        await client.close();
-        console.log("[LOCAL API /api/upload] Successfully saved upload record to local MongoDB.");
+        try {
+          await client.connect();
+          const lead = await db.collection("applies").findOne({ applicationId });
+          const now = new Date();
+          await db.collection("applyuploads").insertOne({
+            applicationId,
+            ...(myKadMeta ? { myKadFilePath: myKadMeta.path } : {}),
+            ...(supportingDocMeta ? { supportDocFilePath: supportingDocMeta.path } : {}),
+            uploadedAt: malaysiaTime(now),
+            origin: lead?.origin ?? null,
+            ...(typeof pageUrl === "string" && pageUrl ? { fullUrl: pageUrl } : {}),
+            // Saved as already emailed, like the real uploads, so no LeadSync email job picks it up
+            emailSent: true,
+            createdAt: now,
+            updatedAt: now,
+            __v: 0,
+          });
+        } finally {
+          await client.close();
+        }
+        console.log(`[LOCAL API /api/upload] Saved the upload in local MongoDB: ${db.databaseName}.applyuploads`);
       } catch (dbErr) {
         console.warn("[LOCAL API /api/upload] Could not save to local MongoDB:", dbErr);
       }

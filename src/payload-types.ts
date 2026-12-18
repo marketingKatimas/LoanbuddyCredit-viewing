@@ -93,9 +93,11 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('ms' | 'en') | ('ms' | 'en')[];
   globals: {
     footer: Footer;
+    'drive-sync-log': DriveSyncLog;
   };
   globalsSelect: {
     footer: FooterSelect<false> | FooterSelect<true>;
+    'drive-sync-log': DriveSyncLogSelect<false> | DriveSyncLogSelect<true>;
   };
   locale: 'ms' | 'en';
   widgets: {
@@ -312,6 +314,18 @@ export interface Page {
 export interface BlogPost {
   id: string;
   /**
+   * Change a Google Drive article to "Payload" to detach it and edit it here instead.
+   */
+  source?: ('payload' | 'drive') | null;
+  /**
+   * Set automatically the first time the article is published. Shows a "New" badge on the blog page for 7 days.
+   */
+  firstPublishedAt?: string | null;
+  driveUrl?: string | null;
+  driveFileId?: string | null;
+  driveStatus?: ('published' | 'draft') | null;
+  driveModifiedTime?: string | null;
+  /**
    * Main headline for the blog article.
    */
   title: string;
@@ -364,6 +378,7 @@ export interface BlogPost {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -552,6 +567,12 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "blog-posts_select".
  */
 export interface BlogPostsSelect<T extends boolean = true> {
+  source?: T;
+  firstPublishedAt?: T;
+  driveUrl?: T;
+  driveFileId?: T;
+  driveStatus?: T;
+  driveModifiedTime?: T;
   title?: T;
   slug?: T;
   category?: T;
@@ -577,6 +598,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -660,6 +682,29 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Written automatically by the Google Drive blog sync. Read-only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drive-sync-log".
+ */
+export interface DriveSyncLog {
+  id: string;
+  running?: boolean | null;
+  lastStartedAt?: string | null;
+  lastFinishedAt?: string | null;
+  lastReport?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer_select".
  */
@@ -690,6 +735,19 @@ export interface FooterSelect<T extends boolean = true> {
         id?: T;
       };
   copyrightText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drive-sync-log_select".
+ */
+export interface DriveSyncLogSelect<T extends boolean = true> {
+  running?: T;
+  lastStartedAt?: T;
+  lastFinishedAt?: T;
+  lastReport?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
