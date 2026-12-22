@@ -274,9 +274,9 @@ export default function MohonPinjamanOnlinePage() {
       urlEncodedData.append("deviceType", deviceType);
       for (const [key, value] of Object.entries(utm)) urlEncodedData.append(key, value);
 
-      // /api/apply passes the lead on to LeadSync's production database when NEXT_PUBLIC_LEADSYNC_API_URL is
-      // set, and to the Google Sheet (see src/app/(frontend)/api/apply/route.ts). It replies with an
-      // application ID only when documents can be uploaded for it.
+      // /api/apply passes the lead on to LeadSync's production database (on the live site, see
+      // src/lib/leadsync.ts) and to the Google Sheet (see src/app/(frontend)/api/apply/route.ts). It replies
+      // with an application ID only when documents can be uploaded for it.
       const response = await fetch("/api/apply", {
         method: "POST",
         headers: {

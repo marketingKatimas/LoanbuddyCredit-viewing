@@ -10,8 +10,9 @@ import { toLeadRecord, type LeadRecord } from "./leadRecord";
  * Description:
  * Handles loan application form submissions (the RinggitPlus page and /mohon-pinjaman-online).
  * Logs submitted application details to the console, then:
- * 1. Sends the lead to LeadSync's production database, when NEXT_PUBLIC_LEADSYNC_API_URL is set (see
- *    ./leadsync.ts). LeadSync gives it its real application ID, which the sheet and the upload page then use.
+ * 1. Sends the lead to LeadSync's production database, where LeadSync is on: on the live site, not in
+ *    `next dev` (see src/lib/leadsync.ts and ./leadsync.ts). LeadSync gives it its real application ID,
+ *    which the sheet and the upload page then use.
  * 2. Sends it to the Google Sheet, when GOOGLE_SHEET_WEBHOOK_URL is set (see ./googleSheet.ts). When
  *    LeadSync has the lead, this happens after the response, so the form doesn't wait on it.
  * 3. Only when LeadSync didn't take the lead: keeps it under a stand-in application ID, and saves it in
