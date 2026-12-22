@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 import { PrivacyNoticeModal, TermsOfServiceModal } from "@/components/LegalModals";
+import { LEADSYNC_API_URL, leadSyncEndpoint } from "@/lib/leadsync";
+import { getRecaptchaToken } from "@/lib/recaptcha";
 
 export default function MuatNaikDokumenPage() {
   const { t, language } = useLanguage();
@@ -144,17 +146,7 @@ export default function MuatNaikDokumenPage() {
     setIsSubmitting(true);
 
     try {
-      let token = "";
-      if ((window as any).grecaptcha) {
-        token = await new Promise<string>((resolve) => {
-          (window as any).grecaptcha.ready(() => {
-            (window as any).grecaptcha
-              .execute("6LdmCn0nAAAAANC8dQDeC3bko97zlloPkuFcyP7_", { action: "submit" })
-              .then((tokenVal: string) => resolve(tokenVal))
-              .catch(() => resolve(""));
-          });
-        });
-      }
+      const token = await getRecaptchaToken();
 
       const formData = new FormData();
       formData.append("applicationId", trimmedId);
@@ -172,30 +164,18 @@ export default function MuatNaikDokumenPage() {
         formData.append("token", token);
       }
 
-      /* =========================================================================
-       * PRODUCTION REAL SERVER API (CURRENTLY DISCONNECTED FOR LOCAL TESTING)
-       * =========================================================================
-       * REAL API ENDPOINT: https://script.leadsync.com.my/applyform-step2-upload-lbc
-       * 
-       * TO RE-ENABLE PRODUCTION BEFORE DEPLOYING TO LIVE SERVER:
-       * 1. Comment out the local fetch call to "/api/upload" below.
-       * 2. Uncomment the LeadSync production fetch block below.
-       * =========================================================================
-       * 
-       * PRODUCTION CODE (UNCOMMENT FOR PRODUCTION):
-       * -------------------------------------------------------------------------
-       * const response = await fetch("https://script.leadsync.com.my/applyform-step2-upload-lbc", {
-       *   method: "POST",
-       *   body: formData,
-       * });
-       * =========================================================================
-       */
-
-      // LOCAL DEVELOPMENT ENDPOINT
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
+      // With LeadSync on (see src/lib/leadsync.ts), the documents go straight from the browser to LeadSync's
+      // production upload, which keeps them with the lead /api/apply saved there. They can't pass through
+      // this site's server: two files can be 20 MB, and Vercel takes at most 4.5 MB a request. LeadSync
+      // only takes them from the site addresses on its allowed list (ALLOWED_ORIGINS on its server).
+      // Without LeadSync, the local /api/upload keeps them.
+      const response = await fetch(
+        LEADSYNC_API_URL ? leadSyncEndpoint("/applyform-step2-upload-lbc") : "/api/upload",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
 
       if (response.ok) {
         setUploadSuccess(true);

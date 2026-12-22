@@ -1,11 +1,14 @@
 /**
- * LOCAL TESTING ONLY: copies each lead the local /api/apply has saved in the database (from the RinggitPlus
- * page and the /mohon-pinjaman-online form) into a Google Sheet, as LeadSync does after saving a lead.
+ * Adds each lead /api/apply receives (from the RinggitPlus page and the /mohon-pinjaman-online form) to a
+ * Google Sheet, under LeadSync's application ID when LeadSync took the lead (see ./route.ts).
  *
- * It only runs when GOOGLE_SHEET_WEBHOOK_URL is set, in .env.local (which git ignores), so nothing is sent
- * from anywhere that setting isn't. The URL is a Google Apps Script web app attached to the sheet; it adds
- * the row under the headers in the sheet's first row, matching them by name, and only if the request
- * carries GOOGLE_SHEET_WEBHOOK_SECRET. Staff Name, Status, Approve Amount and Remark are left for the team.
+ * It only runs where GOOGLE_SHEET_WEBHOOK_URL is set: in .env.local (which git ignores) on a computer, and
+ * in the Vercel project's Environment Variables for the live site. Nothing is sent from anywhere that
+ * setting isn't. The URL is a Google Apps Script web app attached to the sheet; it adds the row under the
+ * headers in the sheet's first row, matching them by name, and only if the request carries
+ * GOOGLE_SHEET_WEBHOOK_SECRET. Staff Name, Status, Approve Amount and Remark are left for the team.
+ *
+ * Resolves true only when the sheet says it added the row.
  */
 
 import type { LeadRecord } from "./leadRecord";
@@ -26,9 +29,12 @@ const BRANCH_LABELS: Record<string, string> = {
   bintulu: "Bintulu",
 };
 
-export async function sendLeadToGoogleSheet(lead: LeadRecord) {
+export async function sendLeadToGoogleSheet(lead: LeadRecord): Promise<boolean> {
   const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
-  if (!url) return;
+  if (!url) {
+    console.warn("[LOCAL API /api/apply] GOOGLE_SHEET_WEBHOOK_URL is not set, so the lead was not sent to the Google Sheet");
+    return false;
+  }
 
   // Amounts, ages and salaries go in as numbers, so the sheet can add them up
   const number = (value = "") => (/^\d+(\.\d+)?$/.test(value) ? Number(value) : value);
@@ -80,10 +86,11 @@ export async function sendLeadToGoogleSheet(lead: LeadRecord) {
     const reply = await response.text();
     if (response.ok && reply.includes('"ok":true')) {
       console.log("[LOCAL API /api/apply] Added to Google Sheet:", lead.applicationId);
-    } else {
-      console.warn("[LOCAL API /api/apply] Google Sheet did not add the lead:", response.status, reply.slice(0, 300));
+      return true;
     }
+    console.warn("[LOCAL API /api/apply] Google Sheet did not add the lead:", response.status, reply.slice(0, 300));
   } catch (err) {
     console.warn("[LOCAL API /api/apply] Could not reach the Google Sheet:", err);
   }
+  return false;
 }
