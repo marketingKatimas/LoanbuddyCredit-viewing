@@ -274,30 +274,9 @@ export default function MohonPinjamanOnlinePage() {
       urlEncodedData.append("deviceType", deviceType);
       for (const [key, value] of Object.entries(utm)) urlEncodedData.append(key, value);
 
-      /* =========================================================================
-       * PRODUCTION REAL SERVER API (CURRENTLY DISCONNECTED FOR LOCAL TESTING)
-       * =========================================================================
-       * REAL API ENDPOINT: https://script.leadsync.com.my/applyform-upload-lbc
-       * RECAPTCHA SITE KEY: 6LdmCn0nAAAAANC8dQDeC3bko97zlloPkuFcyP7_
-       * 
-       * TO RE-ENABLE PRODUCTION BEFORE DEPLOYING TO LIVE SERVER:
-       * 1. Comment out the local fetch call to "/api/apply" below.
-       * 2. Uncomment the LeadSync production fetch block below.
-       * =========================================================================
-       * 
-       * PRODUCTION CODE (UNCOMMENT FOR PRODUCTION):
-       * -------------------------------------------------------------------------
-       * const response = await fetch("https://script.leadsync.com.my/applyform-upload-lbc", {
-       *   method: "POST",
-       *   headers: {
-       *     "Content-Type": "application/x-www-form-urlencoded",
-       *   },
-       *   body: urlEncodedData.toString(),
-       * });
-       * =========================================================================
-       */
-
-      // LOCAL DEVELOPMENT ENDPOINT (Localhost / Local MongoDB Logging Handler)
+      // /api/apply passes the lead on to LeadSync's production database when NEXT_PUBLIC_LEADSYNC_API_URL is
+      // set, and to the Google Sheet (see src/app/(frontend)/api/apply/route.ts). It replies with an
+      // application ID only when documents can be uploaded for it.
       const response = await fetch("/api/apply", {
         method: "POST",
         headers: {

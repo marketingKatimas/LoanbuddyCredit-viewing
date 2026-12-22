@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import LandingHeader from "./LandingHeader";
@@ -9,6 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { PrivacyNoticeModal, TermsOfServiceModal } from "@/components/LegalModals";
 import { leadLinkTags } from "@/lib/utm";
 import { trackLead } from "@/lib/analytics";
+import { getRecaptchaToken, loadRecaptcha } from "@/lib/recaptcha";
 
 // This landing page is for the Kuala Lumpur branch only: every lead goes to KL's sales WhatsApp.
 const SALES_WHATSAPP = "60187856072";
@@ -32,6 +33,23 @@ export default function RinggitPlusLanding() {
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
+
+  // The reCAPTCHA token LeadSync needs is got while the visitor fills in the form, so the lead can be sent
+  // the moment they press the button: on phones, WhatsApp takes over the screen straight after. A token
+  // lasts two minutes, so one older than 90 seconds is replaced, and an empty one (reCAPTCHA not loaded
+  // yet, or failed) is tried again.
+  const tokenRef = useRef<{ token: Promise<string>; at: number } | null>(null);
+  const prepareToken = () => {
+    const current = tokenRef.current;
+    if (current && Date.now() - current.at < 90_000) return current.token;
+    const entry = { token: getRecaptchaToken(), at: Date.now() };
+    tokenRef.current = entry;
+    entry.token.then((value) => {
+      if (!value && tokenRef.current === entry) tokenRef.current = null;
+    });
+    return entry.token;
+  };
+  useEffect(loadRecaptcha, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,8 +78,8 @@ export default function RinggitPlusLanding() {
     window.open(url, "_blank", "noopener,noreferrer");
     setWhatsappUrl(url);
 
-    // Save the lead in the background. WhatsApp opens whether or not this succeeds,
-    // and the WhatsApp message carries the name and number as well.
+    // Save the lead in the background (LeadSync and the Google Sheet, see /api/apply). WhatsApp opens
+    // whether or not this succeeds, and the WhatsApp message carries the name and number as well.
     // The page address carries the link tags this visit arrived with (see src/lib/utm.ts)
     const { pageUrl, utm } = leadLinkTags();
     const lead = new URLSearchParams({
@@ -75,11 +93,16 @@ export default function RinggitPlusLanding() {
       deviceType: detectDeviceType(),
       ...utm,
     });
-    fetch("/api/apply", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: lead.toString(),
-      keepalive: true,
+    const token = prepareToken();
+    tokenRef.current = null; // a token can be used only once
+    void token.then((tokenValue) => {
+      if (tokenValue) lead.append("token", tokenValue);
+      return fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: lead.toString(),
+        keepalive: true,
+      });
     }).catch((err) => console.error("Could not save RinggitPlus lead:", err));
     void trackLead(LEAD_SOURCE, BRANCH);
   };
@@ -126,7 +149,7 @@ export default function RinggitPlusLanding() {
                       </a>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} noValidate>
+                    <form onSubmit={handleSubmit} onFocus={() => void prepareToken()} noValidate>
                       <div className="form-header text-center">
                         <h3 style={{ fontSize: "25px" }}>
                           {isEnglish ? "Start your application" : "Mulakan permohonan anda"}
